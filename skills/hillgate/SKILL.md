@@ -31,3 +31,7 @@ Each run of a case is one JSON line: `{"case":"t1","split":"train","rep":0,"pass
 ## Boundaries
 
 The gate never edits a file, runs a model or approves a harness change. Thresholds are the caller's: no default is tuned to anyone's data, so calibrate the floor and the minimum on your own cases before trusting a KEEP. Cost is a first-class metric: count the proposer's own spend and the rejected rounds.
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

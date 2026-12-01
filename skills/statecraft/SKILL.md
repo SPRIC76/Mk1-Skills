@@ -98,3 +98,6 @@ Java 11 or later, and the pinned jar placed once outside any project:
 - `examples/lost-update/`: the smallest complete folder, with one law that breaks on the
   shipped code and holds on the fix
 
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

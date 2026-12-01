@@ -14,8 +14,8 @@ description: >
   exists, no stale sandbox paths), then always produces both a .skill and a
   versioned .zip.
 metadata:
-  version: "1.6"
-  updated: "2026-11-12"
+  version: "1.6.1"
+  updated: "2026-12-01"
 ---
 
 # Skillshaper — Packaging & Quality Standards
@@ -103,7 +103,7 @@ Both are zip archives with `{name}/SKILL.md` at the root. The packager validates
 
 ### Install examples
 
-Where a skill goes depends on the host, so these are examples, one of several each; the source repository's README lists more (https://github.com/SPRIC76/Skillshaper):
+Where a skill goes depends on the host, so these are examples, one of several each:
 
 - a skills folder the agent loads at start: `--deploy ~/.agents/skills` (the shared location, which Codex reads), `--deploy ~/.claude/skills`, or `--deploy ~/.cursor/skills` for every project, or a project's own `.agents/skills`;
 - a host that installs by upload (claude.ai, for one): upload the `.skill`;
@@ -147,3 +147,7 @@ Skillshaper is one step in a longer procedure, and each neighbor is optional: it
 ## With a skill-authoring workflow
 
 Where the workflow packages a single archive, package both formats instead, and run the validator wherever it validates. Every other step — interview, research, writing, test cases, evals, description tuning, blind comparison — is unchanged.
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

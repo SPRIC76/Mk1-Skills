@@ -248,3 +248,7 @@ try {
   "RESULT: saved to %USERPROFILE%\.agents\.env"
 } catch { "RESULT: failed $($_.Exception.Message)"; exit 1 }
 ```
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

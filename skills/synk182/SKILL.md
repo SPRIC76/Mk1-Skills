@@ -152,3 +152,7 @@ Synk182 needs nothing else. Where other tools share the project's `docs/PULSE.js
 **PULSE writes:** `synk_last_run`, `synk_drift_detected`, `synk_files_changed`
 
 *Synk has no prior alias. It has always been Synk. That's the joke.*
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

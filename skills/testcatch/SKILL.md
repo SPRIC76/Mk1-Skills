@@ -1,10 +1,9 @@
 ---
 name: testcatch
-description: Testcatch - how to write a test, guard or checker rule that will actually go red when the thing it protects is broken, prove it with a re-injection probe, and hold the test floor with floor_guard.py. Use when adding or reviewing any test, lint rule, assertion, safety check or regression case; before writing a test body, to name the break it catches; when an expected value is built by the code under test; when a test passes on the first run with no drama; when a fix turns an existing test red; when a design ruling is reversed; when a check has started failing every time; and before calling a change safe or reviewing any change that touches tests, test config or CI, a helper agent's included - a new skip, noqa or ts-ignore, a test or assertion gone, a tolerance or timeout loosened, a CI step dropped. Not for proving a change works end to end (a verification tool). Derived 2026-09-15 from one project's rule files, where each pattern below let a defect ship under a green run.
+description: Testcatch - how to write a test, guard or checker rule that will actually go red when the thing it protects is broken, prove it with a re-injection probe, and hold the test floor with floor_guard.py. Use when adding or reviewing any test, lint rule, assertion, safety check or regression case; before writing a test body, to name the break it catches; when an expected value is built by the code under test; when a test passes on the first run with no drama; when a fix turns an existing test red; when a design ruling is reversed; when a check has started failing every time; and before calling a change safe or reviewing any change that touches tests, test config or CI, a helper agent's included - a new skip, noqa or ts-ignore, a test or assertion gone, a tolerance or timeout loosened, a CI step dropped. Not for proving a change works end to end (a verification tool). Derived from one project's rule files, where each pattern below let a defect ship under a green run.
 metadata:
-  version: "1.0.0.0"
+  version: "1.0.0.1"
   credits: "floor-guard contract (diff scoped, exit 0/1/2, 2 never clean) from addyosmani/agent-skills skills/constraint-driven-development/references/floor-guard.md @ 2686b620fc1fed2e8f60c704839c766b8594c6b6 (MIT); name the break, no mirror assertions and the mutation check from obra/superpowers skills/test-driven-development/writing-good-tests.md @ 8ca22dba9a94f28898bbce59f2537ff4d87c747d (MIT). Rewritten in its author's words and built as original code; no text or code copied."
-  owner: SPRIC76
 ---
 
 # Testcatch — rules that can fail
@@ -61,7 +60,7 @@ this test red, and whether that change is a bug or a decision.
 | **Passes on a dead declaration** | `assertIn('text-align: center;', block)` passed with a later `text-align: left;` in the same block. Order is the whole of CSS. | Parse the block, collect every declaration of the property, require exactly one, compare its value. |
 | **Pinned literal is the copy the rule forbids** | The rule asserted the shipped tile equals `tile(0.12, 0.12)`; when the generator's inputs changed, the rule was the stale copy. | Call the generator's own constants; never restate its inputs. |
 | **Derives its own threshold** | `spread * (LEVELS / spread) < LEVELS` — true of every wall ever built. | The rule and the code it grades must not share a source. Read the shipped value; compare to what the derivation says it should be. |
-| **Mirror assertion** | `want = face_line("KiT", TAGLINE)` then `assert face_line("KiT", TAGLINE) == want`. The code under test wrote both sides: a lost dash, an empty return and a swapped order all stayed green (2026-09-29). The expected-value form of *Derives its own threshold*. | Write the answer by hand: `== "KiT — Keep it Ticking."`, or a fixture checked by eye. That pins what the code must produce. Checking that a shipped file is still what its generator makes is a different test, and there calling the generator is right (*Pinned literal*). |
+| **Mirror assertion** | `want = face_line("Acme", TAGLINE)` then `assert face_line("Acme", TAGLINE) == want`. The code under test wrote both sides: a lost dash, an empty return and a swapped order all stayed green. The expected-value form of *Derives its own threshold*. | Write the answer by hand: `== "Acme — Built to last."`, or a fixture checked by eye. That pins what the code must produce. Checking that a shipped file is still what its generator makes is a different test, and there calling the generator is right (*Pinned literal*). |
 | **Asserts against a field that never exists** | `assertIsNone(card.get('ma50'))` — the card never carried `ma50`. A node parse check read its own `argv[1]`. | Assert on the field the behavior actually moves; make the negative case produce the value first. |
 | **A token passes by not being seen** | A three-digit hex was invisible to a six-digit regex, so the "every color has a light answer" audit never asked. | Make the scanner reject what it cannot parse, rather than skip it. |
 | **A check that always fails** | A staleness check said STALE on every input because it carried its own second compiler. Nobody read it; it was silent about the one real staleness. | A warning that fires unconditionally carries no information — fix or delete it the day it starts. |
@@ -97,8 +96,8 @@ red. Rules for the probe:
 - **Prove the probe landed.** A text replace whose target is not in the file
   changes nothing, and the rule stays green for no reason. Assert the target
   occurs exactly once before replacing and that the bytes differ after, then
-  assert the red message itself, not only a non-zero exit (a static site,
-  2026-09-28: a `make_logo.py --check` probe replaced a string the file did not
+  assert the red message itself, not only a non-zero exit (a static site:
+  a `make_logo.py --check` probe replaced a string the file did not
   hold, and only its own byte check caught it).
 - **A rename probe must not leave the substring.** `fooZZ` still contains `foo`,
   so an `assertIn` stays green and the probe falsely accuses a good rule. Rename to
@@ -139,7 +138,7 @@ upstream, else main, else master; `--base <ref>` picks another.
   is a production-supersession ledger: a test that fails on any silent loss unless
   a fixture names the verdict and the reason. An entry written to turn
   the run green is the rule edited to pass: the reason has to be true.
-- **A finding is a question, not a verdict.** KiT's first run (2026-09-29, five
+- **A finding is a question, not a verdict.** One project's first run (five
   commits) named two: two README assertions folded into one share-card check, and
   a test rewritten after a ruling was reversed. Both want a ledger line (`replaced`,
   by the new check), not a revert.
@@ -178,4 +177,8 @@ upstream, else main, else master; `--base <ref>` picks another.
   bytecode: an injection stays green and falsely accuses the rule, a restore
   stays red. `-B` stops writing bytecode, not reading it. Run each probe, and the
   check after the restore, under `python -X pycache_prefix=<fresh empty folder>`.
-  (KiT 2026-09-25: a restored constant still read as its old value.)
+  (Seen in practice: a restored constant still read as its old value.)
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

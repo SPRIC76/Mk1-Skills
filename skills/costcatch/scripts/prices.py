@@ -18,7 +18,7 @@ LONG = {"claude-haiku-5-5": (100_000, (0.50, 2.50, 0.05))}
 
 
 # The top model (Fable) is meant only for the tasks a routing table gives it; a report flags it when
-# it is over this share of the window's cost (the owner's pick, 2026-11-05).
+# it is over this share of the window's cost (the default).
 FABLE_FLAG = 0.25
 
 

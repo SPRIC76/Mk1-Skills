@@ -263,3 +263,6 @@ every session start with `route status`, which names what is stale or due:
 - Use a moving model alias anywhere in the table.
 - Spend past the user's cap, or write outside the project without asking.
 
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

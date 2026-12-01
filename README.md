@@ -33,6 +33,8 @@ All thirteen, by what they do:
 | [Testcatch](skills/testcatch/SKILL.md) | Writes tests that actually go red when it breaks. |
 | [Browsetest](skills/browsetest/SKILL.md) | Measures the page instead of trusting the screenshot. |
 
+Verifox, Testcatch and Browsetest each work alone, and they work well together: Verifox names what to check, and Browsetest and Testcatch keep that check honest.
+
 ### Keep the project in order
 
 | Skill | What it does |

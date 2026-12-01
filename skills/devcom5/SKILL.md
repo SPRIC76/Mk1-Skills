@@ -290,3 +290,7 @@ DevCom5 needs nothing else. Where other tools share the project's `docs/PULSE.js
 ---
 
 *The "5" honors the five-document system at its core.*
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>
