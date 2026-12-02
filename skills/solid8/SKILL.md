@@ -180,3 +180,7 @@ Solid8 needs nothing else. Where other tools share the project's `docs/PULSE.jso
 *"Solid8" — solid as in consolidated, 8 as in the infinity symbol ∞ rotated,
 representing the endless cycle of project entropy that this skill tames.
 The Denser alias persists for when subtlety isn't working.*
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

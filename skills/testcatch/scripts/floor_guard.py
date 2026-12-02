@@ -620,7 +620,7 @@ def load_ledger(path):
     """The ledger as an object with the keys it takes, each of its type, or a
     GitError (exit 2, never clean). {"drops": [...]} used to read as an empty
     ledger, and the drop it meant to grandfather failed as new (the pack's
-    review, 2026-09-30); a ceiling in words, true or -1 was a ledger problem,
+    review); a ceiling in words, true or -1 was a ledger problem,
     exit 1, where the docs promise exit 2 (its second review, the same day)."""
     try:
         with open(path, encoding="utf-8") as fh:

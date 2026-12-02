@@ -1,10 +1,9 @@
 ---
 name: verifox
-description: Verifox - verify your own work empirically before reporting it, using a project's feature map (every capability from the user's and developer's face, how it is reached and operated, what it must and must not do, its evidence grade) for the working tree, any commit, and what production serves. Use before saying done, fixed, working, ready or complete, or passing on a helper's success report; when the user says Verifox; when asked what a project can do, how a user reaches it, or what an operator configures; when comparing branches, commits or production; when a change touches a user-facing path; when unsure which convention to follow; and when the feature map is stale or missing. Not for how code works (a code-search tool), what depends on what or what a change breaks (a dependency-graph tool), or vetting, absorbing or rebuilding someone else's work (a tool that vets outside work). Carries featuremap.py (optional Jev client).
+description: Verifox - verify your own work empirically before reporting it, using a project's feature map (every capability from the user's and developer's face, how it is reached and operated, what it must and must not do, its evidence grade) for the working tree, any commit, and what production serves. Use before saying done, fixed, working, ready or complete, or passing on a helper's success report; when the user says Verifox; when asked what a project can do, how a user reaches it, or what an operator configures; when comparing branches, commits or production; when a change touches a user-facing path; when unsure which convention to follow; and when the feature map is stale or missing. Not for how code works (a code-search tool), what depends on what or what a change breaks (a dependency-graph tool), or vetting, absorbing or rebuilding someone else's work (a tool that vets outside work). Carries featuremap.py (optional judge client).
 metadata:
-  version: "1.0.0.0"
-  optional_dependency: a Jev client, not included in this pack, installed beside this folder as jev-client/scripts/jev.py - for --judge and the decision at --record only; everything else runs without it, and those two say by name when it is missing
-  owner: SPRIC76
+  version: "1.1.0.0"
+  optional_dependency: a judge client, not included in this pack, installed beside this folder as judge-client/scripts/judge.py (reference/judge.md) - for --judge and the decision at --record only; everything else runs without it, and those two say by name when it is missing
   enforcement: load-bearing (this file) + runtime-enforced (scripts/featuremap.py)
 ---
 
@@ -36,7 +35,7 @@ This folder is a skill in the Agent Skills format: any agent that reads SKILL.md
 can use it, and nothing here assumes one host, one editor or one install path.
 The scripts need Python 3.10 or later and nothing else, and run from wherever the
 folder sits. The map stands alone, beside any other skill or none. The one optional dependency is named in the frontmatter, and
-without it only the two Jev readings are skipped, each saying so.
+without it only the two judge readings are skipped, each saying so.
 
 ## In the chain
 
@@ -84,7 +83,7 @@ same unreliable witness, one step removed. Before you repeat it:
 | Bar | Question | Where the answer lives |
 |---|---|---|
 | **Specified** | Does it do what it was specified to do? | ticket, spec, the map's Contract field |
-| **Intended** | Does it do what the operator actually wanted? | their words in the request, verbatim — and `--judge` asks Jev whether each entry's observable would show them met |
+| **Intended** | Does it do what the operator actually wanted? | their words in the request, verbatim — and `--judge` asks an optional judge whether each entry's observable would show them met |
 | **Expected** | Does it do what any reasonable user would expect? | your judgment, stated out loud |
 
 Check all three. **When they disagree, that is the finding** — report the
@@ -141,7 +140,7 @@ reported as working.** Drive it or test it, or say plainly that you did not.
 
 ## Both faces, any commit, and what production serves
 
-The requirement, 2026-09-23: map everything from both the user's face and the
+The requirement: map everything from both the user's face and the
 development face, in production and in development, retroactively and as live, and
 across any branches that exist, for comparison's sake.
 
@@ -151,7 +150,7 @@ across any branches that exist, for comparison's sake.
 | What could it do at a commit, a tag, another branch? | `--list --ref <ref>` | the same, read out of git into a temporary folder — never checked out |
 | What does one have that the other lacks? | `--compare <A> [<B>]` (one ref: against the working tree) | capabilities added, removed, re-faced or moved; authored entries added, removed or regraded |
 | What is production actually running? | `--live` | the commit range production serves, then what development has that production lacks |
-| Would the observable show the intent met? | `--judge` | Jev's reading per entry — one request, pinned, never a gate until calibrated |
+| Would the observable show the intent met? | `--judge` | the judge's reading per entry — one request, never a gate until calibrated |
 
 The **user face** is what a person reaches: pages, controls, regions, shortcuts, and
 any endpoint the client code calls. The **developer face** is what an operator
@@ -161,22 +160,22 @@ only the GET paths a map entry declares plus one file production serves verbatim
 never follows a redirect, and is only as current as the last fetch — which it
 prints. A file a ref snapshot could not see is named, never skipped quietly.
 
-## The Intended bar, through Jev
+## The Intended bar, through an optional judge
 
-`--judge` asks Jev one question per entry, all in one request: would reading back
+`--judge` asks a judge one question per entry, all in one request: would reading back
 this observable show whether the intent was met? `--record` asks the same question
 of each passing DRIVEN or TESTED capture as it is stored, against the observable
-just read back, and keeps the decision in the capture. So every proof gets a Jev
-decision without anyone remembering to ask (before that, on 2026-09-29, Jev was
-asked a handful of times a day). Write `intent:` as the outcome the operator wanted, not the
+just read back, and keeps the decision in the capture. So every proof gets a
+decision without anyone remembering to ask. Write `intent:` as the outcome the operator wanted, not the
 story of how the work came about, or there is nothing to hold the observable
-against. It asks through the optional Jev client this file's `optional_dependency`
+against. It asks through the optional judge client this file's `optional_dependency`
 names, installed beside this one, which holds the pin, the lint and the key; how to
-ask Jev anything lives with that client, not here. Without it, `--judge` and
+ask the judge anything lives with that client, and the contract it meets is in
+`reference/judge.md`. Without it, `--judge` and
 `--record` say so by name and ask nothing, and everything else runs. The two thresholds belong to this skill's code and stay unvalidated
-placeholders until `reference/jev-calibration.md` records the operator's own data. Jev decides
+placeholders until `reference/judge.md` records the operator's own data. The judge decides
 and code routes: a NO sends the entry back to be re-authored, a torn answer goes
-to a person, a YES holds. Until then that routing fails nothing; Jev's answer is
+to a person, a YES holds. Until then that routing fails nothing; the judge's answer is
 never a message for a user to read.
 
 ## Production grade is the bar, and it is a floor with a name
@@ -211,7 +210,10 @@ available.
 - `reference/verification-protocol.md` — how to drive and read back per surface: web UI, settings and config, CLI, API, background job, data
 - `reference/proof-capture.md` — the proof store, what a capture record must carry, how to analyze across captures, and the metrics a driven run yields for free
 - `reference/pattern-conformance.md` — why an anti-pattern spreads rather than sits, the two failure directions (contagion, and a good pattern drifting out of scope), the ratchet, and writing a rule for an agent with no context
-- `reference/jev-calibration.md` — the one question Verifox asks Jev, its two thresholds, how they get validated on the operator's own data, and the first readings (the client's rules are the client's own)
-- `scripts/featuremap.py` — `--init`, `--check` (drift + stale proof + unparsed surfaces + anti-pattern spread + pattern drift, exits non-zero so a hook can refuse on it), `--write` (derived block only), `--reaim` (move each hand-mapped `code:` or `entry:` range whose lines moved to where they are now, stamped `@ <commit>`, and name each range it leaves and why; a one-line pointer whose own line was rewritten is found by what the code derives for it and marked REWRITTEN, or named `rewritten: re-aim by hand`, which fails `--check`), `--record` (append a capture and analyze it against the last one), `--ratchet` (lower a ceiling to what is present; it will never raise one), `--list` / `--compare` (both faces, any ref), `--live` (what production serves), `--judge` (the Intended bar, through Jev). `--help` says what every flag does; a whole `--record` call (`--feature`, `--grade`, `--result`, `--observable`, `--how`, `--bound`, `--conditions`, `--metric`, `--artifact`) is in `reference/proof-capture.md`, and a whole `--live` call (`--url`, `--fingerprint`, `--probe`, `--branch`) in `reference/feature-map-schema.md`
+- `reference/judge.md` — the one question Verifox asks a judge, the four names a judge client provides, the two thresholds, and how they get validated on the operator's own data (the client's rules are the client's own)
+- `scripts/featuremap.py` — `--init`, `--check` (drift + stale proof + unparsed surfaces + anti-pattern spread + pattern drift, exits non-zero so a hook can refuse on it), `--write` (derived block only), `--reaim` (move each hand-mapped `code:` or `entry:` range whose lines moved to where they are now, stamped `@ <commit>`, and name each range it leaves and why; a one-line pointer whose own line was rewritten is found by what the code derives for it and marked REWRITTEN, or named `rewritten: re-aim by hand`, which fails `--check`), `--record` (append a capture and analyze it against the last one), `--ratchet` (lower a ceiling to what is present; it will never raise one), `--list` / `--compare` (both faces, any ref), `--live` (what production serves), `--judge` (the Intended bar, through an optional judge). `--help` says what every flag does; a whole `--record` call (`--feature`, `--grade`, `--result`, `--observable`, `--how`, `--bound`, `--conditions`, `--metric`, `--artifact`) is in `reference/proof-capture.md`, and a whole `--live` call (`--url`, `--fingerprint`, `--probe`, `--branch`) in `reference/feature-map-schema.md`
 - `templates/FEATURE-MAP.md` — the instance a project gets
 
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

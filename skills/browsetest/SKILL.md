@@ -1,9 +1,8 @@
 ---
 name: browsetest
-description: Browsetest (measure in the browser) - a discipline for verifying visual work (layout, color, contrast, typography, hover placement, theme toggles, and a page's first load frame by frame) by measuring the rendered page instead of reading the stylesheet or judging a screenshot by eye. Use whenever a UI change is about to be reported as done, whenever a screenshot looks wrong or blank, whenever a flex or grid rule seems ignored, whenever a contrast or accessibility floor is claimed, before a third attempt at any color solve, and to play-test any change to what a page's load paints (a flash, a stand-in, a font swap, an empty slot on a first visit). Derived 2026-09-15 from seventy review rounds on a web app; every rule below cost at least one pass.
+description: Browsetest (measure in the browser) - a discipline for verifying visual work (layout, color, contrast, typography, hover placement, theme toggles, and a page's first load frame by frame) by measuring the rendered page instead of reading the stylesheet or judging a screenshot by eye. Use whenever a UI change is about to be reported as done, whenever a screenshot looks wrong or blank, whenever a flex or grid rule seems ignored, whenever a contrast or accessibility floor is claimed, before a third attempt at any color solve, and to play-test any change to what a page's load paints (a flash, a stand-in, a font swap, an empty slot on a first visit). Derived from seventy review rounds on a web app; every rule below cost at least one pass.
 metadata:
-  version: "1.0.0.0"
-  owner: SPRIC76
+  version: "1.0.0.1"
 ---
 
 # Browsetest
@@ -47,8 +46,8 @@ the round is about the occluder.
   Signal: the element's box is far wider than a `Range` over its own contents.
   Fix: `width: fit-content` plus `align-self: center`.
 - **Count lines from the text, not the box.** Box height over line-height counts
-  padding and borders as lines: a one-line strip with 6.4 px padding read as two
-  (KiT, 2026-09-28). Select the element's contents with a `Range` and count the
+  padding and borders as lines: a one-line strip with 6.4 px padding read as two.
+  Select the element's contents with a `Range` and count the
   distinct `top`s of its client rects.
 
 ## First frames: play-test the load
@@ -56,7 +55,7 @@ the round is about the occluder.
 A settled page proves where the load ends, not the way there. A cold first visit
 shows whatever paints before the scripts, fonts, textures and shaders arrive: a
 stand-in, a fallback font, an empty slot, two layers crossing. A reading taken
-after load never sees any of it (a site's landing page, 2026-09-30: a flat placeholder
+after load never sees any of it (a site's landing page: a flat placeholder
 sphere sat in the hero for 2.4 s of every first visit while every settled check
 passed). Play-test every iteration that touches what a load paints.
 
@@ -140,3 +139,7 @@ report by hand.
   as the page's evidence.
 - **Returns:** to a verification tool, when a reading fails its floor or a
   frame shows what must never show; the page goes back to the work.
+
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

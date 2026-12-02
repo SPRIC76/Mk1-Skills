@@ -12,8 +12,8 @@ description: >-
   audit or measure a trial. Not for the cost of an app that calls the Claude API itself
   (an API cost review), nor for proving a change works (a verification tool).
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-11-13"
+  version: "1.0.0.1"
+  updated: "2026-12-01"
 ---
 
 # Costcatch — what the harness costs, and where to cut
@@ -98,3 +98,6 @@ plan, gaps. Every dollar figure is graded:
 
 `T` is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`, in UTC.
 
+---
+
+<p align="center"><a href="https://mk1made.us">Mk1 made</a></p>

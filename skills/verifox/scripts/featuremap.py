@@ -26,10 +26,11 @@ WHAT IT DOES
                 a fingerprint file, place that file's version in git, and list
                 what the working tree has that production cannot. Only paths an
                 entry declares are requested; redirects are never followed.
-    --judge     Jev decides, in one request, whether each entry's observable is
-                evidence of its intent - the Intended bar no test suite checks.
-                Code routes each decision and fails none; needs the optional
-                Jev client, not included, beside this skill as jev-client/, and TYPESAFE_API_KEY.
+    --judge     An optional judge decides, in one request, whether each entry's
+                observable is evidence of its intent - the Intended bar no test
+                suite checks. Code routes each decision and fails none; needs a
+                judge client, not included, beside this skill as judge-client/
+                (reference/judge.md).
 
 WHAT IT WILL NEVER DO
     Touch the AUTHORED half of a map, beyond --reaim moving a `code:` or
@@ -127,7 +128,7 @@ def read_keep(path):
     """The file with its line endings as written - a CRLF map stays CRLF in
     what --reaim, --write and --ratchet write back. read() folds them, and
     an edit of one pointer on a CRLF map used to rewrite every line ending
-    (the pack's review, 2026-09-30)."""
+    (the pack's review)."""
     try:
         with open(path, "r", encoding="utf-8", errors="replace", newline="") as fh:
             return fh.read()
@@ -714,7 +715,7 @@ _PLAUSIBLE_KEY = re.compile(
     r"PageDown|Arrow(?:Up|Down|Left|Right)|F\d{1,2}|Key[A-Z]|Digit\d|"
     r"Numpad\w+|Space|Spacebar)$")
 _MOD_GUARD = re.compile(r"!\s*[\w$]+\.(ctrl|alt|shift|meta)Key\s*\)\s*\{?\s*return\b")
-# `!e.altKey &&` rules Alt out. Read as `e.altKey &&`, KiT's Ctrl+Shift+D was
+# `!e.altKey &&` rules Alt out. Read as `e.altKey &&`, an app's Ctrl+Shift+D was
 # minted as Ctrl+Alt+Shift+D.
 _MOD_AND = re.compile(r"(?<![\w$!])(?<!!\s)[\w$]+\.(ctrl|alt|shift|meta)Key\s*\)?\s*&&")
 _MOD_EITHER = re.compile(r"[\w$]+\.(?:ctrl|meta)Key\s*\|\|\s*[\w$]+\.(?:ctrl|meta)Key")
@@ -724,15 +725,15 @@ _MOD_EITHER = re.compile(r"[\w$]+\.(?:ctrl|meta)Key\s*\|\|\s*[\w$]+\.(?:ctrl|met
 # the condition (_HandlerMods). Read from anywhere above the condition, an
 # earlier sibling's `(e.ctrlKey || e.metaKey) && e.key === 'k'` leaked into the
 # next shortcut, and `e.altKey && e.key === 'h'` was minted as key.mod-alt-h
-# (the pack's review, 2026-09-30); read from the condition alone, a braced
+# (the pack's review); read from the condition alone, a braced
 # guard, a local in a guard and a nested block minted Ctrl/Cmd+K as plain K
 # (its second review, the same day).
 _MOD_EITHER_GUARD = re.compile(r"!\s*\(\s*" + _MOD_EITHER.pattern
                                + r"\s*\)\s*\)\s*\{?\s*return\b")
 _MOD_ALIAS = re.compile(r"\b(?:const|let|var)\s+([\w$]+)\s*=\s*\(?\s*" + _MOD_EITHER.pattern)
 # A key read into a local first - `const k = e.key.toLowerCase()` - and then
-# tested by that name. KiT's landing page dispatches every shortcut that way,
-# and not one was derived. Followed only inside the listener that defines it,
+# tested by that name. A landing page can dispatch every shortcut that way,
+# and none would be derived. Followed only inside the listener that defines it,
 # from the definition on: a `k` anywhere else in the file is not that key.
 _KEY_ALIAS = re.compile(r"\b(?:const|let|var)\s+([\w$]+)\s*=\s*[\w$]+\.(?:key|code)\b"
                         r"(?:\s*\.\s*to(?:Lower|Upper)Case\(\s*\))?\s*(?:;|\n)")
@@ -831,7 +832,7 @@ def _key_name(k):
 def _branch_block(text, g):
     """(start, end) of the block opened by the `if` whose condition holds the
     key test g, or None. A key tested again inside that block picks a branch
-    of the same shortcut: KiT's `set(k === "d" ? "light" : "night")` inside its
+    of the same shortcut: a `set(k === "d" ? "light" : "night")` inside a
     Ctrl+Shift+D/K block was minted as a bare D that does not exist."""
     s = g[0].start()
     b = max(text.rfind(";", 0, s), text.rfind("{", 0, s), text.rfind("}", 0, s))
@@ -854,7 +855,7 @@ class _HandlerMods:
     """What a keyboard handler's text says about modifiers above any point in
     it, read once per handler. Before 1.4.9 each shortcut re-read its handler
     from the top, so one handler holding 2,400 shortcuts took 40.7 s to list
-    against 4.2 s at 1.4.6 (the pack's third review, 2026-09-30). Now every
+    against 4.2 s at 1.4.6 (the pack's third review). Now every
     guard, local and either-block is found once, with the offset from which it
     counts, and each shortcut asks by offset: linear in the handler's size.
 
@@ -1060,7 +1061,7 @@ def ex_cli(root, files):
         # A subcommand is a command in its own right, named by its file and
         # itself: depgraph.py's `explain` is cmd.depgraph-explain. This skill's
         # own map carried thirteen by hand while --check said every surface file
-        # was parsed (the pack's review, 2026-09-30).
+        # was parsed (the pack's review).
         stem = slug(os.path.splitext(os.path.basename(p))[0])
         for line, name in subs:
             out.append(("cmd.%s-%s" % (stem, slug(name)), "cli", "%s:%d" % (r, line),
@@ -1148,8 +1149,8 @@ def _py_env_reads(text):
     def environ(node):
         return ((isinstance(node, ast.Attribute) and node.attr == "environ")
                 or (isinstance(node, ast.Name) and node.id == "environ"))
-    # A name read through a module constant - `KEY_ENV = "TYPESAFE_API_KEY"`,
-    # then `os.environ.get(KEY_ENV)` - is still that name. A Jev
+    # A name read through a module constant - `KEY_ENV = "JUDGE_API_KEY"`,
+    # then `os.environ.get(KEY_ENV)` - is still that name. A judge
     # client read its key that way and the dev face did not list it. A name
     # assigned more than once is not resolved: which one is read is not fixed.
     consts, seen = {}, {}
@@ -1389,7 +1390,7 @@ EXTRACTORS = (ex_next_app, ex_next_pages, ex_astro, ex_python_routes,
 ROUTE_EXTRACTORS = (ex_python_routes, ex_express)
 
 # ---------------------------------------------------------------- faces
-# The requirement, 2026-09-23: map everything from both the user's face and the
+# The requirement: map everything from both the user's face and the
 # development face. A user reaches pages, controls, regions and keys, and whatever API the
 # user's own screens call. A developer or operator reaches the command line,
 # the scripts, and the endpoints no screen calls. For an API endpoint the face
@@ -1456,8 +1457,8 @@ def face_counts(feats):
 SURFACE_EXT = (".tsx", ".jsx", ".astro", ".vue", ".svelte", ".html", ".hbs",
                ".ejs", ".razor", ".blade.php")
 
-# A desktop GUI is a user surface too. KiT's Windows app - a Tk control bar, a
-# pystray tray menu, RegisterHotKey chords - derived nothing, and --check said
+# A desktop GUI is a user surface too. A Windows app built from a Tk control bar, a
+# pystray tray menu and RegisterHotKey chords derives nothing, and --check would say
 # every surface file parsed. No extractor reads these, so a file that uses one
 # is UNPARSED whatever else in it was read: a file claimed for its argparse
 # flags has not had its window read. An extractor that learns to read them
@@ -1899,8 +1900,8 @@ def _translate(hunks, lo, hi):
 # stamp on each range it moves while the file is clean at HEAD, and it is read
 # before git blame: nine ranges re-aimed at one commit and left uncommitted were
 # read in today's lines by blame alone, one short each, under a PASS, and four
-# pointers in prose or in an `entry:` were never read at all (a static site,
-# 2026-09-30). A URL, a bare host or an address with a port is not
+# pointers in prose or in an `entry:` were never read at all (a static
+# site). A URL, a bare host or an address with a port is not
 # pointer-shaped; a bare file name that resolves to nothing is, and --check
 # names it.
 POINTER_FIELDS = ("code", "entry")
@@ -1929,7 +1930,7 @@ _POINTER = re.compile(
 # read app.example.com:8443 as a missing file; its second review found the
 # allow-list that fixed it hid Dockerfile.test:3 and the rest; its third found
 # the one-dot rule read myapp.test:8080, printer.local:631, api.localhost:3000,
-# web.dev:443 and shop.app:8443 as missing files (2026-09-30).
+# web.dev:443 and shop.app:8443 as missing files.
 _HOST_TLDS = frozenset(
     "com net org io ai co me us uk eu de fr ca au jp cn ru br it nl se ch es xyz biz "
     "tv gg ly edu gov mil int".split())
@@ -2128,7 +2129,7 @@ def _moved_pointers(root, mp, text):
     change - so --reaim can carry it. `declined`: a range that moved with a
     change inside it no proof covers, with git's best reading of where it sits
     now and the reason it stays; unsaid, that drift hid behind the stale proof
-    (a section of a static site, 2026-09-30). `dangling`: a stamp naming no
+    (a section of a static site). `dangling`: a stamp naming no
     commit here, read by blame instead. `unplaced`: not committed and
     unstamped, read in today's lines - right when written, wrong once HEAD
     moves past commits touching the file, which --check says. A one-line
@@ -2138,7 +2139,7 @@ def _moved_pointers(root, mp, text):
     # A graded proof taken after the map line was written covers every change
     # made in between, so a change inside the range before the proof is no
     # reason to leave it pointing at the wrong lines: carry it through the
-    # proof's commit. A static site's ui.workshop-plates, 2026-09-29.
+    # proof's commit. A static site's ui.workshop-plates.
     proofs = {}
     for fid, f in parse_map(text)[1].items():
         m = re.search(r"@\s*([0-9a-fA-F]{7,40})\b", f.get("verified_at", ""))
@@ -2186,11 +2187,11 @@ def _moved_pointers(root, mp, text):
             # One line, and a change on it. Carried through a proof, it took the
             # change's first line - verifox's ten cli.* pointers all went to
             # 3414, its argparse block's first line, "the proof still holds";
-            # declined, a number that did not move was dropped unsaid - a Jev
+            # declined, a number that did not move was dropped unsaid - a judge
             # client's cli.check-question stayed on 266, --ping's line now (1.4.7).
             # Line 1 is exempt: `path:1` names the file itself, as the derived
             # route., script. and ci. rows do, and a header rewritten around it
-            # leaves it the file's first line (KiT, selftest 56).
+            # leaves it the file's first line (selftest 56).
             mv = _rewritten(root, ptr, base, hunks, proof, anchors, shown, diff)
             if mv.rewritten or _ptr_text(ptr, mv.now) != _ptr_text(ptr):
                 (declined if mv.now is None else moved).append(mv)
@@ -2216,7 +2217,7 @@ def _moved_pointers(root, mp, text):
             continue
         # A one-line pointer prints only its start: carried to a region that
         # starts on its own line, it would be "moved" to the text it already
-        # holds, forever - blame keeps naming the old commit (KiT, 2026-09-30).
+        # holds, forever - blame keeps naming the old commit.
         if _ptr_text(ptr, now) != _ptr_text(ptr):
             moved.append(Move(ptr, base, via, now, ""))
     return moved, declined, dangling, unplaced
@@ -2262,7 +2263,7 @@ def _ends(root, mv, shown):
     """What a declined range's ends hold, read by text: the line at each end
     in the commit its numbers are in, and whether that text sits where the
     numbers put it now. A number alone says nothing about what it names -
-    a job of KiT's (2026-09-30) was authored 33 lines into its function, and the
+    a job authored 33 lines into its function, and the
     reading that followed, faithful to those numbers, could not be told from a
     wrong one. An end whose line changed sits inside the hunk, and the number
     printed for it is that change's edge, not a line found by its text."""
@@ -2295,7 +2296,7 @@ def _touches(hunk, span, side=None):
     """A hunk touches the region on the side of the diff the region is
     numbered in - 0 the proof's commit, 1 the working tree - and on that side
     alone: read against the other side too, a range collides by number with
-    code it is not (a static site, 2026-09-29). A pure addition or removal
+    code it is not (a static site). A pure addition or removal
     also touches the line it follows there, as its empty side does on the
     other. `side` None - the lines the range was written in are unknown - tries
     both sides."""
@@ -2431,7 +2432,7 @@ def cmd_check(root, mp):
 
     # Every pointer, not the first path of the `code:` field alone: a bare
     # `Layout.astro:138` in an entry named no file and passed for days
-    # (a static site, 2026-09-30).
+    # (a static site).
     ptrs = _scan_pointers(root, text)
     gone = []
     for fid, f in authored.items():
@@ -2463,7 +2464,7 @@ def cmd_check(root, mp):
                         "    %s  (no likely successor found)" % i
                         for i, s in orphans))
 
-    # The generated half is what a reader of the map sees. KiT's was four days
+    # The generated half is what a reader of the map sees. One was four days
     # old - 20 capabilities where the code had 24, no UNPARSED list - under a
     # PASS, because this check derived afresh and never looked at it.
     def _norm(block):
@@ -2527,7 +2528,7 @@ def cmd_check(root, mp):
     # of the diff it is held against. Where neither can say, both sides are
     # tried. Each `code:` pointer is a region of its own file - the field's
     # last numbers held against its first path put one file's range on
-    # another's diff (a section of a static site, 2026-09-30).
+    # another's diff (a section of a static site).
     placed = (_pointers(root, mp, text) if ok_git else None) or []
     moved, declined, dangling, unplaced = _moved_pointers(root, mp, text) \
         if ok_git else ([], [], [], [])
@@ -2543,7 +2544,7 @@ def cmd_check(root, mp):
         if grade in ("UNKNOWN", "ASSERTED"):
             ungraded.append((fid, grade))
             continue
-        # KiT, 2026-09-29: 13 DRIVEN or TESTED entries had nothing in the proof
+        # One map had 13 DRIVEN or TESTED entries with nothing in the proof
         # store. A grade with no artifact is an opinion; the rule chosen names them
         # and does not fail on it.
         cap = _capture(root, fid)
@@ -2562,7 +2563,7 @@ def cmd_check(root, mp):
                             sha.group(1) + "^{commit}")[0]):
             # A work label (@ K81) names no commit, and read by day a change
             # made after the capture on the same day is missed. The capture on
-            # disk names the commit the evidence was taken at (KiT, 2026-09-29).
+            # disk names the commit the evidence was taken at.
             c = str((cap or {}).get("commit") or "")
             sha = None
             if (cap or {}).get("result") == "pass" \
@@ -2611,7 +2612,7 @@ def cmd_check(root, mp):
                            where))
                 # The drift beside the stale proof, never instead of it: a
                 # range that moved with a change inside stayed unsaid while its
-                # proof was stale (a section of a static site, 2026-09-30).
+                # proof was stale (a section of a static site).
                 mv = left.get((p.line, p.start)) if p is not None else None
                 if mv:
                     line += ("; and it has moved: %s (written @ %s) -> %s, not "
@@ -2637,7 +2638,7 @@ def cmd_check(root, mp):
             "UNKNOWN again until re-driven:\n" % len(stale)
             + "\n".join("    " + s for s in stale))
 
-    # A pointer whose lines moved. From a static site, 2026-09-28: lines added
+    # A pointer whose lines moved. From a static site: lines added
     # above three hand-mapped ranges left each naming other code - a script, a
     # section's close - while every check passed. Every entry, graded or not:
     # a pointer is a claim about where the code is, whatever its proof.
@@ -2790,7 +2791,7 @@ def cmd_check(root, mp):
                                          for g, n in sorted(counts.items()))
               + " - listed by name, never rounded into a percentage:")
         # Every one. The list is bounded by what people authored, and a cap
-        # here cut five of KiT's 45 without a word.
+        # here once cut five of 45 without a word.
         for fid, g in ungraded:
             print("    %-40s %s" % (fid, g))
     if problems:
@@ -2799,7 +2800,7 @@ def cmd_check(root, mp):
             print("  - " + p + "\n")
         return 1
     # A file accepted by hand was not parsed, and the PASS says so by name:
-    # KiT's whole Windows app would otherwise sit under "every file parsed".
+    # a whole desktop app would otherwise sit under "every file parsed".
     by_hand = [u for u, _ in unparsed if u in accepted]
     bounds = ["%d element(s) with a runtime-only label are not covered (listed "
               "above)" % len(unaddressed)] if unaddressed else []
@@ -2818,7 +2819,7 @@ def cmd_check(root, mp):
 def _new_proof(d, stamp, commit, body):
     """Write one capture under a name of its own and return the name. The name
     is taken to the second, and two captures inside one second shared it: the
-    later one silently replaced the earlier (the pack's reviewer, 2026-09-30).
+    later one silently replaced the earlier (the pack's reviewer).
     The file is created exclusively, so a same-second sibling - or a parallel
     run - gets ~2, ~3, ... after the commit, which still sorts after it."""
     if not os.path.isdir(d):
@@ -2849,7 +2850,7 @@ def _capture(root, fid):
 def _say_verified_at(root, fid, commit):
     """The map line a passing capture asks for. A work label (a ticket id) where the
     commit belongs is read by day and by whole file: any change to the file on
-    a later day stales it, one later that day is missed (KiT, 2026-09-30)."""
+    a later day stales it, one later that day is missed."""
     want = "%s @ %s" % (datetime.date.today(), commit)
     mp = os.path.join(root, MAP_NAME)
     have = parse_map(read(mp))[1].get(fid, {}).get("verified_at", "").strip() \
@@ -3039,7 +3040,7 @@ def cmd_init(root, mp):
         return 1
     name = os.path.basename(os.path.abspath(root))
     # The clock's own time and its offset from UTC, never a zone name typed in:
-    # the template said "ET" on every machine (the pack's review, 2026-09-30).
+    # the template said "ET" on every machine (the pack's review).
     now = datetime.datetime.now().astimezone()
     off = now.strftime("%z")
     text = text.replace("{{PROJECT}}", name).replace(
@@ -3054,7 +3055,7 @@ def cmd_init(root, mp):
 
 
 # ------------------------------------------------ any branch, any commit
-# The requirement, 2026-09-23: map it retroactively and as live, and across any
+# The requirement: map it retroactively and as live, and across any
 # branches that exist, for comparison's sake. A ref is read out
 # of git into a temporary folder - never checked out, so the working tree, the
 # index and whatever another session has open stay untouched - and measured with
@@ -3104,7 +3105,7 @@ def materialize(root, ref):
         shutil.rmtree(tmp, ignore_errors=True)
         raise
     # git archive leaves out what .gitattributes marks export-ignore, and a
-    # submodule's contents. Measured 2026-09-23: a route in such a file vanished
+    # submodule's contents. Measured: a route in such a file vanished
     # from --ref without a word. Unmeasured is said by name, never implied.
     ok, listed = git(top, "ls-tree", "-r", "-z", "--name-only", sha, "--", *paths)
     gone = [n for n in (listed.split("\0") if ok else []) if n.strip()
@@ -3149,7 +3150,7 @@ def _authored_face(value):
     """The face an author wrote - user, dev or unclassified, its reason allowed
     after a dash or in brackets - or None. Anything else is not a face: the
     template's hint line (`user · dev — only to overrule ...`) was taken as
-    written and --list printed it as a bucket (the pack's reviewer, 2026-09-30)."""
+    written and --list printed it as a bucket (the pack's reviewer)."""
     v = re.split(r"\s+[-–—]+\s+|\s*[(:]", (value or "").strip().lower(), maxsplit=1)[0].strip()
     return v if v in _FACES else None
 
@@ -3505,44 +3506,52 @@ def cmd_live(root, mp, args):
     return 1 if bad else 0
 
 
-# ------------------------------------------------------------ judged by Jev
+# ------------------------------------------------------------ the judge
 # The Intended bar - does the evidence speak to what the operator actually asked
 # for - is the one no test suite checks, because the suite was written from the
 # same reading. Two short texts and one yes/no is a bounded judgment, which is
-# what Jev is for: it decides, this code computes, and every rule it must not be
-# asked to break is enforced in jev.py rather than remembered here. The gate is
-# code's: a NO sends the entry back to be re-authored, a torn one to a person, a
-# YES holds. Until its two numbers are validated on the operator's own entries
-# that routing fails nothing: Jev decides; it never writes to a user.
-JUDGE_LOW, JUDGE_HIGH = 0.30, 0.70       # unvalidated: reference/jev-calibration.md
+# what an optional judge is for: it decides, this code computes, and every rule
+# it must not be asked to break is enforced in its client rather than remembered
+# here (the contract is reference/judge.md). The gate is code's: a NO sends the
+# entry back to be re-authored, a torn one to a person, a YES holds. Until its two
+# numbers are validated on the operator's own entries that routing fails nothing:
+# the judge decides; it never writes to a user.
+JUDGE_LOW, JUDGE_HIGH = 0.30, 0.70       # unvalidated: reference/judge.md
 
 
 # The client is an optional dependency: installed alone, this skill runs, and
-# the two places that need Jev say by name what is missing (1.4.9).
-NO_CLIENT = ("NOT JUDGED the optional Jev client (not included) is not installed "
+# the two places that need a judge say by name what is missing (1.4.9).
+NO_CLIENT = ("NOT JUDGED the optional judge client (not included) is not installed "
              "beside this one (no %s)")
 RUNS_WITHOUT = "everything but --judge and the decision at --record runs without it"
 
 
-def _jev_client():
-    """(module, path) of the Jev client, not included in this pack:
-    jev-client/scripts/jev.py in the skills folder that holds this skill, so
-    every caller asks Jev one way. The module is None when it is not there,
-    and --judge then asks nothing."""
-    path = os.path.normpath(os.path.join(
-        os.path.dirname(os.path.realpath(__file__)), os.pardir, os.pardir, "jev-client",
-        "scripts", "jev.py"))
-    if not os.path.exists(path):
-        return None, path
+# Where a judge client sits in the skills folder that holds this skill. The
+# first is the documented place; the second is where 1.3.5 and earlier looked.
+_CLIENT_PATHS = (("judge-client", "judge.py"), ("jev-client", "jev.py"))
+
+
+def _judge_client():
+    """(module, path) of the judge client, not included in this pack:
+    judge-client/scripts/judge.py in the skills folder that holds this skill,
+    so every caller asks one way. The module is None when it is not there, and
+    --judge then asks nothing."""
+    skills = os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                          os.pardir, os.pardir)
+    paths = [os.path.normpath(os.path.join(skills, d, "scripts", f))
+             for d, f in _CLIENT_PATHS]
+    path = next((p for p in paths if os.path.exists(p)), None)
+    if path is None:
+        return None, paths[0]
     import importlib.util
-    spec = importlib.util.spec_from_file_location("jev", path)
+    spec = importlib.util.spec_from_file_location("judge_client", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod, path
 
 
 # Two identical requests moved 73 of 316 answers by up to this much
-# (a static site, 2026-09-29): one answer is one sample, so a decision this close
+# (a static site): one answer is one sample, so a decision this close
 # to a threshold could land on its other side next time.
 JUDGE_SPREAD = 0.08
 
@@ -3560,40 +3569,40 @@ def _intent_question(intent, observable):
 
 
 def _judge_record(root, feature, observable):
-    """Jev's decision on one proof as it is recorded: does the observable just
-    captured show the entry's intent? One request; printed with its route and
-    kept with the proof as a decision, never a gate. On 2026-09-29 Jev was asked
-    at most four times a day, because --judge ran only when someone thought to run it."""
+    """The judge's decision on one proof as it is recorded: does the observable
+    just captured show the entry's intent? One request; printed with its route and
+    kept with the proof as a decision, never a gate. Asked here, the judge reads
+    every proof, not only the days someone thought to run --judge."""
     entry = parse_map(read(os.path.join(root, MAP_NAME)))[1].get(feature) or {}
     if not entry.get("intent"):
         print("  not judged: %s carries no intent: in the map, so there is nothing "
               "to hold the observable against" % feature)
         return {"not_judged": "no intent"}
-    jev, where = _jev_client()
-    if jev is None:
+    judge, where = _judge_client()
+    if judge is None:
         print("  " + NO_CLIENT % where + " - the proof is recorded; " + RUNS_WITHOUT)
-        return {"not_judged": "no Jev client"}
+        return {"not_judged": "no judge client"}
     q = _intent_question(entry["intent"], observable)
-    problems = jev.lint({feature: q})
+    problems = judge.lint({feature: q})
     if problems:
         print("  not judged: %s" % problems[0].split(": ", 1)[-1])
         return {"not_judged": problems[0]}
     try:
-        r = jev.ask("One recorded proof of a feature of %s, held against the "
-                    "intent it was built for." % os.path.basename(root),
-                    {feature: q})
-    except (jev.Refused, jev.Unavailable) as e:
-        print("  NOT JUDGED %s - the proof is recorded; Jev's decision is not" % e)
+        r = judge.ask("One recorded proof of a feature of %s, held against the "
+                      "intent it was built for." % os.path.basename(root),
+                      {feature: q})
+    except (judge.Refused, judge.Unavailable) as e:
+        print("  NOT JUDGED %s - the proof is recorded; the judge's decision is not" % e)
         return {"not_judged": str(e)}
     p = r["answers"][feature]["noul"]
     near = min(abs(p - JUDGE_LOW), abs(p - JUDGE_HIGH)) < JUDGE_SPREAD
-    print("  judge: %.2f - %s%s. Jev decides, this code routes, and it never fails "
-          "a proof until its thresholds are validated on your own entries "
-          "(reference/jev-calibration.md)"
-          % (p, "Jev decides NO: the observable may NOT show the intent - re-author "
+    print("  judge: %.2f - %s%s. The judge decides, this code routes, and it never "
+          "fails a proof until its thresholds are validated on your own entries "
+          "(reference/judge.md)"
+          % (p, "the judge decides NO: the observable may NOT show the intent - re-author "
                 "the entry" if p < JUDGE_LOW else
              "torn, no decision - a person decides on the intent and the observable"
-             if p < JUDGE_HIGH else "Jev decides YES: it shows the intent",
+             if p < JUDGE_HIGH else "the judge decides YES: it shows the intent",
              "; within %.2f of a threshold, and one answer is one sample"
              % JUDGE_SPREAD if near else ""))
     return {"noul": p, "model": r["model"], "question": q["instructions"]["question"],
@@ -3604,8 +3613,8 @@ def cmd_judge(root, mp, feature):
     if not os.path.exists(mp):
         print("no %s - run --init first" % MAP_NAME)
         return 1
-    jev, where = _jev_client()
-    if jev is None:
+    judge, where = _judge_client()
+    if judge is None:
         print(NO_CLIENT % where + " - nothing was asked; " + RUNS_WITHOUT)
         return 2
     authored = parse_map(read(mp))[1]
@@ -3621,8 +3630,8 @@ def cmd_judge(root, mp, feature):
               "observable:")
         return 0
     # The template's own example is not an entry of this project. A map fresh
-    # from --init still holds it, and on 2026-09-24 07:50 its placeholder text
-    # went to TypeSafe as if it were one. Copied under a real id it is no
+    # from --init still holds it, and once its placeholder text
+    # went to the judge as if it were one. Copied under a real id it is no
     # different, so it is matched by id and by text.
     tpl = parse_map(read(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                       os.pardir, "templates", MAP_NAME)) or "")[1]
@@ -3634,7 +3643,7 @@ def cmd_judge(root, mp, feature):
                                  "this project - fill it in or delete it"))
             continue
         q = _intent_question(f["intent"], f["observable"])
-        problems = jev.lint({fid: q})
+        problems = judge.lint({fid: q})
         if problems:
             skipped.append((fid, problems[0]))
         else:
@@ -3646,11 +3655,11 @@ def cmd_judge(root, mp, feature):
     state = ("The feature map of %s. Each question pairs one feature's recorded "
              "observable with the intent it was built for." % os.path.basename(root))
     try:
-        r = jev.ask(state, questions)
-    except jev.Refused as e:
+        r = judge.ask(state, questions)
+    except judge.Refused as e:
         print("REFUSED %s" % e)
         return 2
-    except jev.Unavailable as e:
+    except judge.Unavailable as e:
         print("NOT JUDGED %s - %d entry/entries unjudged, and nothing here is "
               "evidence either way" % (e, len(questions)))
         return 2
@@ -3662,7 +3671,7 @@ def cmd_judge(root, mp, feature):
           "tokens" % (len(questions), r["model"], r["ms"],
                       r["usage"].get("input_tokens", "?")))
     if low:
-        print("  Jev decides NO - the observable may NOT show the intent (below %.2f); "
+        print("  the judge decides NO - the observable may NOT show the intent (below %.2f); "
               "re-author each entry:" % JUDGE_LOW)
         for fid, p in low:
             print("    %-36s %.2f  intent: %s" % (fid, p, authored[fid]["intent"][:90]))
@@ -3672,10 +3681,10 @@ def cmd_judge(root, mp, feature):
         for fid, p in torn:
             print("    %-36s %.2f" % (fid, p))
     if high:
-        print("  Jev decides YES - shows the intent (%.2f or more): %s" % (
+        print("  the judge decides YES - shows the intent (%.2f or more): %s" % (
             JUDGE_HIGH, ", ".join("%s %.2f" % x for x in high)))
-    print("Jev decides and this code routes; nothing fails on a decision until these "
-          "thresholds are validated on your own entries (reference/jev-calibration.md)")
+    print("The judge decides and this code routes; nothing fails on a decision until "
+          "these thresholds are validated on your own entries (reference/judge.md)")
     return 0
 
 
@@ -3699,7 +3708,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     # Every flag says what it does and which command reads it: --record and
     # --live were listed in SKILL.md while --help printed the flags they need
-    # bare (the pack's second review, 2026-09-30; selftest case 68).
+    # bare (the pack's second review; selftest case 68).
     ap.add_argument("--project", default=".",
                     help="the project folder (default: the current one)")
     ap.add_argument("--init", action="store_true",
@@ -3753,7 +3762,7 @@ def main(argv=None):
     ap.add_argument("--branch",
                     help="--live: the branch production deploys from")
     ap.add_argument("--judge", action="store_true",
-                    help="ask Jev whether each observable shows its intent (a Jev client, not included)")
+                    help="ask an optional judge whether each observable shows its intent (a judge client, not included)")
     a = ap.parse_args(argv)
 
     root = os.path.abspath(a.project)

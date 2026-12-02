@@ -1,6 +1,6 @@
 # The codebase is the memory
 
-The principle, as its author put it on 2026-09-22, and this file exists to make it mechanical:
+The principle, as its author put it, and this file exists to make it mechanical:
 
 > The code bases themselves should act as a form of memory and context. That makes
 > it so that there is no shortcut and the easiest and best path is always the right

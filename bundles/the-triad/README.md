@@ -60,8 +60,7 @@ What the project knows about itself.
 **Three modes:** Cartographer (read/diagnose) · Architect (5-doc system) · Scribe (proposals, specs, internal comms).
 
 **Highlights:**
-- Adaptive depth: Pulse → Standard → Thorough → Deep (can shift mid-scan)
-- Digest system via `docs/PULSE.json` — read first, write last
+- Reads as deep as the project needs, and goes deeper when it finds more
 - Five-document framework in `/docs`: INDEX, ARCHITECTURE, USER_EXPERIENCE, PLANNING, HISTORY
 - Maintains a project's existing documentation system instead of creating a parallel one
 - Status: `📡 DevCom5: [staleness] | Depth: … | Docs: [n/5]`
@@ -82,8 +81,7 @@ Keeps two copies in agreement. Writes nothing until you approve, and backs up ea
 
 **Highlights:**
 - Any two copies of a project: a sandbox or upload, a mounted or synced folder, a git worktree, another machine's copy, a deployed copy
-- Similarity spectrum 0% to >100% with six-layer verification
-- 60% merge threshold; mandatory review above 60%; supersets never auto-resolved
+- Shows how far apart the copies are before anything moves, and asks before every merge
 - Backs up every file before overwriting (`[project]/ARCHIVE/synk-[timestamp]/`, with manifest and rollback notes), applies only approved items, and rolls back any copy that fails verification
 - Status: `🔄` for scans, rigor shifts, completion
 
@@ -108,8 +106,8 @@ Unifies without losing meaning. Archive first.
 > *"Similar to a dancer phonetically, although I'm not a dancer. I do not dance, nor will I chance to lapse with you in proper trance."*
 
 **Highlights:**
-- Tier S–D similarity pipeline; three laws (no delete without approval, lossless merge, archive first)
-- Finds version (`_v2`), copy (`- Copy`, `(2)`) and backup (`.bak`, `.old`) sprawl; compares Markdown by section, JSON by structure, binaries by hash; treats archive and staging folders as intentional, and never proposes a merge inside one
+- Three laws: no delete without approval, lossless merge, archive first
+- Finds version (`_v2`), copy (`- Copy`, `(2)`) and backup (`.bak`, `.old`) sprawl, and leaves archive and staging folders alone
 - **Solid8** = solid + ∞ rotated — tames endless project entropy
 - Status: `⚗️`
 

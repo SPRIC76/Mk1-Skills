@@ -31,7 +31,7 @@ Some hosts read their own folder as well, or take an uploaded package. These are
 
 - **Python 3.10+** for `verifox/scripts/featuremap.py` and `testcatch/scripts/floor_guard.py`. Standard library only.
 - **git** for Verifox's comparisons and staleness check, and for Testcatch's floor guard.
-- **Optional, not included:** a Jev client, which Verifox's `--judge` and its decision at `--record` use as a decision layer. Install one beside `verifox/` as `jev-client/scripts/jev.py`, with the key it reads. Without it, everything else runs, and those two say by name that they did not judge.
+- **Optional, not included:** a judge client, which Verifox's `--judge` and its decision at `--record` use as a decision layer. Install one beside `verifox/` as `judge-client/scripts/judge.py`, with the key it reads (`verifox/reference/judge.md`). Without it, everything else runs, and those two say by name that they did not judge.
 
 ## What each one carries
 
