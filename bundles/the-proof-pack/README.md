@@ -4,7 +4,7 @@ Proves the work before anyone calls it done.
 
 **[Get them at mk1made.us](https://mk1made.us)**. Freeware. Works in any agent that reads `SKILL.md`.
 
-An agent skill pack: three skills with one aim. An agent verifies its own work before it says "done", and leaves evidence someone else can re-read. Each works installed alone.
+An agent skill pack. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. These three share one aim: an assistant verifies its own work before it says "done", and leaves evidence someone else can re-read. Each works installed alone.
 
 ## What's inside
 
