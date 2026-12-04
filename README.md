@@ -1,12 +1,12 @@
 # MK1 skills
 
-Agent skills by MK1. **Get them at [mk1made.us](https://mk1made.us)**, the home of every release.
+Agent skills by MK1. Each one works alone, in any agent that reads `SKILL.md`.
 
-This repository holds the released copies only, so skill directories and agents can find them. Each folder under `skills/` is a self-contained skill in the Agent Skills format: a `SKILL.md`, the files it runs, and its license. Copy one into a skills folder your agent reads, such as `~/.agents/skills/`.
+**[Get them at mk1made.us](https://mk1made.us)**, the home of every release. Freeware.
 
-Every skill works alone and has its own download. A pack is a set that also comes as one download.
+This repository holds the released copies only, so skill directories and agents can find them.
 
-### Start here
+## Start here
 
 | Skill | What it does |
 |-------|--------------|
@@ -14,7 +14,9 @@ Every skill works alone and has its own download. A pack is a set that also come
 | [Promptaudit](skills/promptaudit/SKILL.md) | Finds instructions that went stale. |
 | [Hillgate](skills/hillgate/SKILL.md) | Proves a change helped before you keep it. |
 
-All thirteen, by what they do:
+## All thirteen, by what they do
+
+Every skill has its own download. A pack is a set that also comes as one download.
 
 ### Shape the instructions
 
@@ -39,7 +41,7 @@ Verifox, Testcatch and Browsetest each work alone, and they work well together: 
 
 | Skill | What it does |
 |-------|--------------|
-| **The Triad** | Clears up duplicate copies without losing a word. Nothing changes until you say yes. |
+| [The Triad](bundles/the-triad/README.md) (pack) | Clears up duplicate copies without losing a word. Nothing changes until you say yes. |
 | [DevCom5](skills/devcom5/SKILL.md) | What the project knows about itself. |
 | [Synk182](skills/synk182/SKILL.md) | Keeps two copies in agreement. Writes nothing until you approve, and backs up each file first. |
 | [Solid8](skills/solid8/SKILL.md) | Unifies without losing meaning. Archive first. |
@@ -51,6 +53,22 @@ Verifox, Testcatch and Browsetest each work alone, and they work well together: 
 | [Routecraft](skills/routecraft/SKILL.md) | Sends each task to the cheapest model that passes. |
 | [Creditrun](skills/creditrun/SKILL.md) | Spends the month's credit, never a cent over. |
 | [Costcatch](skills/costcatch/SKILL.md) | Shows where your agent's money goes. |
+
+## Install
+
+Each folder under `skills/` is a self-contained skill in the Agent Skills format: a `SKILL.md`, the files it runs, and its license.
+
+1. Download a skill from [mk1made.us](https://mk1made.us), or copy its folder from `skills/`.
+2. Put the folder in a skills folder your agent reads. The shared one comes first: `~/.agents/skills/` for every project, or a project's own `.agents/skills/` for that project alone.
+
+Some hosts read their own folder as well, or take an uploaded package. These are examples only, not a list of what is supported; any agent that reads `SKILL.md` folders can use the skills, from the folder its documentation names:
+
+| Host (example) | Where the skill folders go |
+|----------------|----------------------------|
+| Codex | `~/.agents/skills/` or a repository's `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` or a project's `.claude/skills/` |
+| Cursor | `~/.cursor/skills/` or a project's `.cursor/skills/` |
+| A host that takes uploads (claude.ai, for example) | Upload the skill's `.skill` file |
 
 ## License
 
