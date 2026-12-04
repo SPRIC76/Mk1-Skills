@@ -1,6 +1,6 @@
 # MK1 skills
 
-Agent skills by MK1. Each one works alone, in any agent that reads `SKILL.md`.
+Agent skills by MK1. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. Each one works alone, in any assistant that reads `SKILL.md`.
 
 **[Get them at mk1made.us](https://mk1made.us)**, the home of every release. Freeware.
 

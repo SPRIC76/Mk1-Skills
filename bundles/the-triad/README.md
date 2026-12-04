@@ -4,7 +4,7 @@ Clears up duplicate copies without losing a word. Nothing changes until you say 
 
 **[Get it at mk1made.us](https://mk1made.us)**. Freeware. Works in any agent that reads `SKILL.md`.
 
-An agent skill pack: three skills that keep projects **understood**, **in sync**, and **lean**. Each works installed alone. Installed together, they can share state through a project's `docs/PULSE.json`; that is optional.
+An agent skill pack. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. These three keep projects **understood**, **in sync**, and **lean**. Each works installed alone. Installed together, they can share state through a project's `docs/PULSE.json`; that is optional.
 
 ## What's inside
 
