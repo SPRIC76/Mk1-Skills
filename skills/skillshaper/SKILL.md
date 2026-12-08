@@ -14,8 +14,8 @@ description: >
   exists, no stale sandbox paths), then always produces both a .skill and a
   versioned .zip.
 metadata:
-  version: "1.6.1"
-  updated: "2026-12-01"
+  version: "1.7.0"
+  updated: "2026-12-08"
 ---
 
 # Skillshaper — Packaging & Quality Standards
@@ -23,6 +23,23 @@ metadata:
 Gets any skill ready for any agent.
 
 This skill is plain files: this SKILL.md and two Python scripts that need Python 3.10 or later and only the standard library. Any agent that reads the Agent Skills format (a folder with a SKILL.md) and can run a script can use it, in any workflow and on any host. It works on its own, or on top of any skill-authoring workflow (capture intent, draft, test prompts, evals, description tuning): use that workflow for the writing and apply these standards on top.
+
+## 0. Start from a spec
+
+Write the spec before the skill. It lives in `evals/`, which the package leaves out:
+
+| Part | Where | Bar |
+|---|---|---|
+| The job, in one line, and what it is not for | the description's first line and its not-for line | written before the body |
+| Prompts that must fire it | `evals/evals.json`, `{"skill_name", "evals": [{"prompt", "should_trigger": true}]}` | at least 5, taken from how the job was asked before |
+| Prompts that must not | the same file, `"should_trigger": false` | at least 5, each one a sibling's job |
+| Cases | `evals/cases/<case>/`: `task.md`, an optional `fixture/`, `hidden/check.py` | at least 3; `check.py WORK_DIR ANSWER_FILE` exits 0 on a pass |
+
+- A case's `task.md` never names the skill: a run with it and a run without it must differ only by the skill.
+- `hidden/` is never shown to the agent being tested. It holds the check, so the agent cannot write to it.
+- The validator warns while the spec is not whole, and `package_dual.py` stops; `--no-spec "<reason>"` packages anyway and prints the reason with the result.
+
+**Graduation.** A new skill stays a draft (a drafts folder its agents do not load) until a run of its cases with and without it shows it changes the outcome. A tie that costs more tokens or time is the owner's pick: slim it or park it. An existing skill keeps shipping; it earns a spec the next time it is changed.
 
 ## 1. Validate before anything ships
 
@@ -78,7 +95,7 @@ python scripts/validate_skill.py <skill-folder> [--strict]
 ## 2. Package: always both formats
 
 ```bash
-python scripts/package_dual.py <skill-folder> --version <X.Y> [--output <dir>] [--deploy <skills-home>] [--strict]
+python scripts/package_dual.py <skill-folder> --version <X.Y> [--output <dir>] [--deploy <skills-home>] [--strict] [--no-spec "<reason>"]
 ```
 
 | File | For | Name |
@@ -147,6 +164,15 @@ Skillshaper is one step in a longer procedure, and each neighbor is optional: it
 ## With a skill-authoring workflow
 
 Where the workflow packages a single archive, package both formats instead, and run the validator wherever it validates. Every other step — interview, research, writing, test cases, evals, description tuning, blind comparison — is unchanged.
+
+## When it fails
+
+| What happened | Fix |
+|---|---|
+| `python scripts/validate_skill.py <folder>` prints Error | Fix the line it names (name, description, a missing file). Packaging stops. Do not drop the check. |
+| It prints Warning | The package can still be built. A missing "Use when" means the description will not fire; add that cue. |
+| A referenced `scripts/` or `references/` path does not exist | Create the file or remove the reference. Do not ship the package. |
+| `package_dual.py` prints "No spec, so nothing packaged" | Write the missing prompts or cases it names in `evals/` (section 0). Use `--no-spec "<reason>"` only for a skill you did not write or a fix that cannot wait, and say the reason. |
 
 ---
 

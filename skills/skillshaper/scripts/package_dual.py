@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Dual Skill Packager — one validated skill folder in, a .skill and a versioned .zip out.
-package_dual.py v1.13
+package_dual.py v1.14
 
   {name}.skill       for a host that installs a skill from an uploaded archive: upload
                       it in its skill settings, or open the file card an agent presents
@@ -48,6 +48,7 @@ link, never followed.
 
 Usage:
     python package_dual.py <skill-folder> --version <X.Y> [--output <dir>] [--deploy <skills-home>] [--strict]
+                           [--no-spec "<reason>"]
 """
 
 import argparse
@@ -605,6 +606,8 @@ def main(argv=None):
                     help="output directory (default: the current one, or beside the skill when run inside it)")
     ap.add_argument("--deploy", metavar="SKILLS_HOME", help="also install into SKILLS_HOME/<name>/")
     ap.add_argument("--strict", action="store_true", help="treat validator warnings as errors")
+    ap.add_argument("--no-spec", metavar="REASON",
+                    help="package a skill whose spec (evals/) is not whole yet, saying why; printed with the result")
     args = ap.parse_args(argv)
     # It names the .zip: no separator, nothing odd, no trailing dot or dash (good-skill-v1.0..zip), and short
     # enough for any file system (a 240-character version failed as "Invalid argument" on the output folder).
@@ -656,6 +659,14 @@ def main(argv=None):
         _say("❌ Validation failed; nothing packaged.")
         return 1
     _say(f"✅ Valid ({len(warnings)} warning(s))")
+    gaps = _V.spec_gaps(skill_path)
+    if gaps and not (args.no_spec or "").strip():
+        _say("❌ No spec, so nothing packaged: a skill ships once its evals/ holds the prompts that must and must not "
+             "fire it and the cases a run with and without it is judged on (section 0 of SKILL.md). To package "
+             "anyway, say why with --no-spec \"<reason>\".")
+        return 1
+    if gaps:
+        _say(f"⚠️ Packaged without a whole spec, because: {args.no_spec.strip()}")
 
     name = skill_path.name
     try:
