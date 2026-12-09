@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Skill validator — the Agent Skills specification's rules plus Skillshaper's standards.
-validate_skill.py v1.13
+validate_skill.py v1.14
 
 Errors are what the Agent Skills specification's rules exclude (its length limits and required fields),
 what some hosts reject on upload
@@ -52,6 +52,7 @@ when present.
 
 import bisect
 import fnmatch
+import json
 import os
 import re
 import sys
@@ -1027,6 +1028,62 @@ def _spec_shapes(fm):
     return warnings
 
 
+SPEC_FIRE, SPEC_NOT, SPEC_CASES = 5, 5, 3
+
+
+def spec_gaps(skill):
+    """What the skill's spec still lacks, one line each; empty when the spec is whole.
+
+    A spec lives in evals/, which the package leaves out: routing prompts (evals/evals.json as
+    {skill_name, evals: [{prompt, should_trigger}]}, or evals/triggers.json as [{query, should_trigger}])
+    and cases (evals/cases/<case>/ with task.md, an optional fixture/ and hidden/check.py, where
+    check.py takes the work folder and the answer file and exits 0 on a pass). A task that names
+    the skill does not count, since a run with and without the skill must differ only by the skill.
+    """
+    skill = Path(skill)
+    ev = skill / "evals"
+    fires = nots = 0
+    for fn, key, wrap in (("evals.json", "prompt", True), ("triggers.json", "query", False)):
+        f = ev / fn
+        if not f.is_file():
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError):
+            continue  # the routing checks name a broken file; the spec only counts what parses
+        items = d.get("evals") if wrap and isinstance(d, dict) else (d if not wrap else None)
+        for e in items if isinstance(items, list) else []:
+            if isinstance(e, dict) and isinstance(e.get(key), str) and e[key].strip() \
+                    and isinstance(e.get("should_trigger"), bool):
+                fires += e["should_trigger"]
+                nots += not e["should_trigger"]
+    cases, naming = 0, []
+    cd = ev / "cases"
+    for c in sorted(cd.iterdir()) if cd.is_dir() else []:
+        task, check = c / "task.md", c / "hidden" / "check.py"
+        if not (task.is_file() and check.is_file()):
+            continue
+        try:
+            text = task.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if re.search(r"(?<![\w-])" + re.escape(skill.name) + r"(?![\w-])", text, re.I):
+            naming.append(c.name)
+        else:
+            cases += 1
+    gaps = []
+    if fires < SPEC_FIRE or nots < SPEC_NOT:
+        gaps.append(f"no spec yet: evals/evals.json holds {fires} prompt(s) that must fire the skill and {nots} that "
+                    f"must not; a spec needs {SPEC_FIRE} and {SPEC_NOT}, taken from how the job was asked before")
+    if cases < SPEC_CASES:
+        gaps.append(f"no spec yet: evals/cases/ holds {cases} case(s) with task.md and hidden/check.py; a spec needs "
+                    f"{SPEC_CASES}, so a run with and without the skill can show it changes the outcome")
+    if naming:
+        gaps.append(f"evals/cases/{', '.join(naming)}: task.md names the skill, so a run without it is not a fair "
+                    f"comparison; describe the situation instead")
+    return gaps
+
+
 def check(skill_dir, out=None):
     """Return (errors, warnings) for one skill folder; out, when package_dual.py passes its
     output folder, cuts a link out to the archives as the packager does."""
@@ -1228,6 +1285,7 @@ def check(skill_dir, out=None):
             warnings.append(f"{src.relative_to(skill).as_posix()} names the user folder '{user}': a path from one "
                             "person's machine breaks on others and discloses the account name; use ~ or a placeholder")
 
+    warnings.extend(spec_gaps(skill))
     return errors, warnings
 
 

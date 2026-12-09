@@ -39,6 +39,9 @@ SIGNALS = [
     ("budget", r"budget_tokens|\"temperature\"|temperature=|top_p=|top_k=", "removed or rejected on current models"),
     ("forced-tool", r"tool_choice[^\n]{0,24}\"?(any|tool)\"?", "forced tool use 400s on the newest models"),
     ("grader", r"you will be graded|hidden tests?", "describe the requirement, never the grader"),
+    ("verify-ritual", r"double[- ]check|triple[- ]check|verify (it |this |that )?(again|twice)|re-?check (it |this )?after every|look (it|the \w+) up again", "verification ritual; current models check their own work, so verify finished work once against stated completion criteria"),
+    ("forced-delegate", r"(always|must) (delegate|hand off)|hand (the|this|every) (job|task|work)[^\n]{0,40}(sub-?agent|specialist)|required to (delegate|use (a|the) sub-?agent)", "mandatory delegation; offer the sub-agent and say when it pays, never require it"),
+    ("no-exception", r"no exceptions|without exception|mandatory, every", "absolute phrasing used as volume; keep it for true hard limits and give the reason"),
     ("migration-relative", r"\b(now works differently|no longer|also counts)\b", "a diff against a prompt version the model never saw"),
 ]
 RETIRED = r"claude-(2|instant)[\w.-]*|claude-3[\w.-]*|claude-(opus|sonnet)-4-(1(-\d+)?|2025\d{4})"  # certain-retired only; the model confirms the rest against the vendor's live model page
