@@ -30,7 +30,7 @@ Write the spec before the skill. It lives in `evals/`, which the package leaves 
 
 | Part | Where | Bar |
 |---|---|---|
-| The job, in one line, and what it is not for | the description's first line and its not-for line | written before the body |
+| The job, in one line, and what it is not for | the description's first line and the line that says what it is not for | written before the body |
 | Prompts that must fire it | `evals/evals.json`, `{"skill_name", "evals": [{"prompt", "should_trigger": true}]}` | at least 5, taken from how the job was asked before |
 | Prompts that must not | the same file, `"should_trigger": false` | at least 5, each one a sibling's job |
 | Cases | `evals/cases/<case>/`: `task.md`, an optional `fixture/`, `hidden/check.py` | at least 3; `check.py WORK_DIR ANSWER_FILE` exits 0 on a pass |
