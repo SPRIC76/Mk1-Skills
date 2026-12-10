@@ -12,15 +12,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Any error from the validator stops the release, as it stops a package.
+      - name: Validate
+        run: python3 skills/skillshaper/scripts/validate_skill.py skills/*/
+      # Left out, as the validator's packager leaves them out: evals/ and tests/ at a skill's root,
+      # caches, compiled Python, dotfiles and OS junk.
       - name: Package
         run: |
           mkdir -p dist
           cd skills
-          for s in *; do zip -qrX "../dist/$s.skill" "$s"; done
+          for s in *; do
+            zip -qrX "../dist/$s.skill" "$s" -x "$s/evals/*" "$s/tests/*" "*/__pycache__/*" "*.pyc" \
+              "*/.*" "*/node_modules/*" "*/__MACOSX/*" "*/.DS_Store" "*/Thumbs.db" "*/desktop.ini"
+          done
           mkdir -p ../stage/the-triad
           cp -r devcom5 synk182 solid8 ../stage/the-triad/
           cp ../bundles/the-triad/README.md ../stage/the-triad/
-          cd ../stage && zip -qrX ../dist/the-triad.zip the-triad
+          cd ../stage && zip -qrX ../dist/the-triad.zip the-triad -x "the-triad/*/evals/*" "the-triad/*/tests/*" \
+            "*/__pycache__/*" "*.pyc" "*/.*" "*/node_modules/*" "*/__MACOSX/*" "*/.DS_Store" "*/Thumbs.db" "*/desktop.ini"
           ls -l ../dist
       - name: Publish
         env:

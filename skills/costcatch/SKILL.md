@@ -12,8 +12,8 @@ description: >-
   audit or measure a trial. Not for the cost of an app that calls the Claude API itself
   (an API cost review), nor for proving a change works (a verification tool).
 metadata:
-  version: "1.0.0.1"
-  updated: "2026-12-01"
+  version: "1.0.0.2"
+  updated: "2026-12-09"
 ---
 
 # Costcatch — what the harness costs, and where to cut
@@ -82,10 +82,10 @@ plan, gaps. Every dollar figure is graded:
 | Trap | What happened | What the scripts do |
 |---|---|---|
 | Forks and resumes copy their parent's history | The first pass counted it twice and doubled the cost | Count a request once by `requestId`, a compaction once by `uuid` |
-| A fork read before its parent | The parent's compaction looked like a cold start | A copied request still moves its session along (`selftest.py` case 14) |
+| A fork read before its parent | The parent's compaction looked like a cold start | A copied request is skipped but still moves its session along, so the fork's next request is not called a cold start |
 | Claude Code's `cost-state` tally | It restarts with each app launch and has no timestamp: $88.88 against $819 measured | Printed beside the list-price figure only as a check, for sessions active in the window |
 | The logs are not the bill | Compaction and background calls aren't logged: the replay's own total was 51% above its log | Every figure is a floor; say so |
-| Typed prices | — | `PRICES` in each script, kept equal by `selftest.py` case 21. Update them from Anthropic's published model table (the claude-api skill caches it), never from memory |
+| Typed prices | — | `PRICES` lives once, in `scripts/prices.py`, which every script imports. Update it from Anthropic's published model pricing page, never from memory |
 | Git Bash `TZ=` | It silently prints UTC | `--since` and `--until` are UTC. Convert local time yourself and write both down |
 
 ## Scripts
