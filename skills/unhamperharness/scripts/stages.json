@@ -1,0 +1,173 @@
+{
+ "_note": "One row per aspect of a whole-platform audit. A row with a script is run; a row without one is read by hand from the page named in read. {root} is the project, {skills} the skills home, {since} seven days ago (UTC date). script is a file name inside the covering skill's scripts folder; read is the path parts of a page inside that skill.",
+ "stages": [
+  {
+   "id": "instructions",
+   "aspect": "Instruction text that went stale (rules, agent files, skills, tool descriptions)",
+   "skill": "promptaudit",
+   "script": "scan.py",
+   "args": [
+    "{root}"
+   ],
+   "flag": "findings=[1-9]"
+  },
+  {
+   "id": "harness",
+   "aspect": "The code that runs agents: limits the agent cannot see, no clock, no way to report a broken environment",
+   "skill": "promptaudit",
+   "script": "harness_scan.py",
+   "args": [
+    "{root}"
+   ],
+   "flag": "candidates=[1-9]"
+  },
+  {
+   "id": "hooks",
+   "aspect": "Hooks that run on every turn, and the default model the settings file sets",
+   "skill": "promptaudit",
+   "script": "hook_scan.py",
+   "args": [
+    "{root}",
+    "--home"
+   ],
+   "flag": "every_turn=[1-9]"
+  },
+  {
+   "id": "structure",
+   "aspect": "Structure a stronger model no longer needs: stacked checks, forced steps, required delegation, fixed roles, one rule set for unlike models",
+   "skill": "promptaudit",
+   "read": [
+    "reference",
+    "harness.md"
+   ]
+  },
+  {
+   "id": "conflicts",
+   "aspect": "Lines that disagree with each other, above all after an edit: a scoped rule beside its older twin, a setting against a rule",
+   "skill": "promptaudit",
+   "read": [
+    "reference",
+    "harness.md"
+   ]
+  },
+  {
+   "id": "load",
+   "aspect": "How much text loads before the first word",
+   "skill": "fitcheck",
+   "script": "measure.py",
+   "args": [
+    "{root}"
+   ],
+   "flag": "FAIL"
+  },
+  {
+   "id": "spend",
+   "aspect": "Where the agents' spend went and the one lever to test",
+   "skill": "costcatch",
+   "script": "baseline.py",
+   "args": [
+    "--since",
+    "{since}"
+   ],
+   "flag": "FAIL"
+  },
+  {
+   "id": "skills",
+   "aspect": "Every skill: valid, loadable, a trigger that reaches the listing",
+   "skill": "skillshaper",
+   "script": "validate_skill.py",
+   "each": "SKILL.md",
+   "args": [
+    "{dir}"
+   ],
+   "flag": "[1-9][0-9]* error"
+  },
+  {
+   "id": "tests",
+   "aspect": "Tests and guards that were weakened or removed",
+   "skill": "testcatch",
+   "script": "floor_guard.py",
+   "args": [
+    "--repo",
+    "{root}"
+   ],
+   "needs": ".git",
+   "flag": "FAIL"
+  },
+  {
+   "id": "claims",
+   "aspect": "What the project says works, against proof that it does",
+   "skill": "verifox",
+   "script": "featuremap.py",
+   "args": [
+    "--check",
+    "--project",
+    "{root}"
+   ],
+   "flag": "FAIL"
+  },
+  {
+   "id": "exposure",
+   "aspect": "Secrets, private paths and personal details in what the public can see",
+   "skill": "leakcatch",
+   "script": "exposure_scan.py",
+   "args": [
+    "--repo",
+    "{root}"
+   ],
+   "needs": ".git",
+   "flag": "RESULT: [1-9]"
+  },
+  {
+   "id": "native",
+   "aspect": "Custom pieces the platform now does itself",
+   "skill": "native-fit",
+   "read": [
+    "SKILL.md"
+   ]
+  },
+  {
+   "id": "routing",
+   "aspect": "Which model and effort each kind of work gets, and whether a trial backs it",
+   "skill": "routecraft",
+   "read": [
+    "SKILL.md"
+   ]
+  },
+  {
+   "id": "connections",
+   "aspect": "Connectors, plugins and tools that load every session and are never used",
+   "skill": "promptaudit",
+   "read": [
+    "reference",
+    "patterns.md"
+   ]
+  },
+  {
+   "id": "walls",
+   "aspect": "Hard limits (credentials, spend, destructive steps, public release): enforced in code, or only written down",
+   "skill": "promptaudit",
+   "read": [
+    "reference",
+    "patterns.md"
+   ]
+  },
+  {
+   "id": "continuity",
+   "aspect": "Whether each agent can read the others' work itself (session list, transcripts, messages, shared repository), so the user never carries it between them",
+   "skill": "promptaudit",
+   "read": [
+    "reference",
+    "harness.md"
+   ]
+  },
+  {
+   "id": "copies",
+   "aspect": "Files meant to be copies of one master that have drifted apart",
+   "skill": "promptaudit",
+   "read": [
+    "SKILL.md"
+   ]
+  }
+ ]
+}

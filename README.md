@@ -14,7 +14,7 @@ This repository holds the released copies only, so skill directories and agents 
 | [Promptaudit](skills/promptaudit/SKILL.md) | Finds instructions that went stale. |
 | [Hillgate](skills/hillgate/SKILL.md) | Proves a change helped before you keep it. |
 
-## All thirteen, by what they do
+## All twenty-one, by what they do
 
 Every skill has its own download. A pack is a set that also comes as one download.
 
@@ -25,6 +25,16 @@ Every skill has its own download. A pack is a set that also comes as one downloa
 | [Skillshaper](skills/skillshaper/SKILL.md) | Gets any skill ready for any agent. |
 | [Promptaudit](skills/promptaudit/SKILL.md) | Finds instructions that went stale. |
 | [Hillgate](skills/hillgate/SKILL.md) | Proves a change helped before you keep it. |
+| [Fitcheck](skills/fitcheck/SKILL.md) | Keeps every turn's instructions lean. |
+| [Unhamperharness](skills/unhamperharness/SKILL.md) | Audits your whole agent setup in one pass. |
+
+### Plan before you build
+
+| Skill | What it does |
+|-------|--------------|
+| [Plancraft](skills/plancraft/SKILL.md) | Plans and researches a task before anything is built. |
+| [Native-fit](skills/native-fit/SKILL.md) | Keeps your setup on top of the platform, never rebuilding it. |
+| [Operating-scaffold](skills/operating-scaffold/SKILL.md) | Keeps your words whole and turns repeats into tools. |
 
 ### Prove the work
 
@@ -34,6 +44,8 @@ Every skill has its own download. A pack is a set that also comes as one downloa
 | [Verifox](skills/verifox/SKILL.md) | Proves your work before you call it done. |
 | [Testcatch](skills/testcatch/SKILL.md) | Writes tests that actually go red when it breaks. |
 | [Browsetest](skills/browsetest/SKILL.md) | Measures the page instead of trusting the screenshot. |
+| [Graphcraft](skills/graphcraft/SKILL.md) | Shows what a change can break before you make it. |
+| [Leakcatch](skills/leakcatch/SKILL.md) | Finds what your public face shouldn't show. |
 
 Verifox, Testcatch and Browsetest each work alone, and they work well together: Verifox names what to check, and Browsetest and Testcatch keep that check honest.
 
@@ -45,6 +57,7 @@ Verifox, Testcatch and Browsetest each work alone, and they work well together: 
 | [DevCom5](skills/devcom5/SKILL.md) | What the project knows about itself. |
 | [Synk182](skills/synk182/SKILL.md) | Keeps two copies in agreement. Writes nothing until you approve, and backs up each file first. |
 | [Solid8](skills/solid8/SKILL.md) | Unifies without losing meaning. Archive first. |
+| [Skilldock](skills/skilldock/SKILL.md) | Installs a skill in one step. The old copy is kept, never deleted. |
 
 ### Watch the spend
 
