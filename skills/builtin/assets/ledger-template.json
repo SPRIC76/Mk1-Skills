@@ -1,0 +1,83 @@
+{
+  "review_by": "2099-01-01",
+  "scaffold_ceiling": 2,
+  "inventory": ["cron.memory-rebuild", "cron.old-context-watch", "check.lint-rules", "rule.test-first"],
+  "native": {
+    "native.memory": {
+      "capability": "the platform's own persistent memory, loaded each session",
+      "platform": "your agent platform",
+      "evidence": "memory files written and read back in this session",
+      "status": "Verified"
+    }
+  },
+  "floor": [
+    {"id": "readback", "root": "ledger", "wired": ["ledger-template.json"]},
+    {"id": "completion", "root": "ledger", "wired": ["ledger-template.json"]},
+    {"id": "self-check", "root": "ledger", "wired": ["ledger-template.json"]},
+    {"id": "harness", "root": "ledger", "wired": ["ledger-template.json"]}
+  ],
+  "discover": [
+    {"id": "check.lint-rules", "root": "ledger", "path": "ledger-template.json"},
+    {"id": "rule.test-first", "root": "ledger", "path": "ledger-template.json", "tokens": true}
+  ],
+  "families": [
+    {
+      "id": "fam.memory-rebuild",
+      "title": "Jobs that rebuild session memory by hand",
+      "role": "scaffold",
+      "verdict": "keep-thin",
+      "natives": ["native.memory"],
+      "watch": "retire each job the native memory already covers, after a side-by-side run",
+      "review_by": "2099-01-01",
+      "why": "Compensates for a gap the platform has since closed for its own sessions.",
+      "factor": {
+        "file": "ledger-template.json",
+        "native": "native.memory",
+        "moved": "0",
+        "efficacy": "a cold start still names what only the operator holds",
+        "efficiency": "0"
+      },
+      "members": [
+        {"id": "cron.memory-rebuild", "lifecycle": "active"},
+        {"id": "cron.old-context-watch", "lifecycle": "auto-disabled"}
+      ]
+    },
+    {
+      "id": "fam.checks",
+      "title": "Deterministic checks",
+      "role": "verifier",
+      "verdict": "keep",
+      "natives": [],
+      "why": "A stronger model is still checked.",
+      "factor": {
+        "file": "ledger-template.json",
+        "native": "native.memory",
+        "moved": "0",
+        "efficacy": "a check still fails a broken rule",
+        "efficiency": "the example file"
+      },
+      "members": [
+        {"id": "check.lint-rules", "lifecycle": "active"},
+        {"id": "rule.test-first", "lifecycle": "active"}
+      ]
+    }
+  ],
+  "self": [
+    {
+      "path": "cold-start-digest.json",
+      "role": "scaffold",
+      "verdict": "keep-thin",
+      "natives": ["native.memory"],
+      "watch": "retire when a cold agent does as well without it",
+      "review_by": "2099-01-01",
+      "why": "A digest for cold starts: the same job the platform's memory and instruction files do.",
+      "factor": {
+        "file": "ledger-template.json",
+        "native": "native.memory",
+        "moved": "0",
+        "efficacy": "the digest is still a view, not a second memory",
+        "efficiency": "0"
+      }
+    }
+  ]
+}

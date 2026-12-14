@@ -20,23 +20,52 @@ A harness is everything around the model: the instruction files, the tools, the 
 
 ## What is missing, not what is extra
 
-An unattended run needs a way to say that its environment is broken: a file that is not there, a credential that fails, a tool that returns nothing with no error. Without it the run works around the fault and the owner never learns of it. Check that one exists, that the prompt names it, and that someone reads what it collects. Kept reports are evidence for the next audit.
+An unattended run needs a way to say that its environment is broken: a file that is not there, a credential that fails, a tool that returns nothing with no error. Without it the run works around the fault and the user never learns of it. Check that one exists, that the prompt names it, and that someone reads what it collects. Kept reports are evidence for the next audit.
+
+## Outside the instruction file
+
+The rules an agent meets are not all in the file it reads. Check these too; each was found in a real setup whose instruction text had already been audited.
+
+| Where | What it looks like | Why it costs | Fix |
+|---|---|---|---|
+| Hooks | A hook on the prompt or the stop event (`python scripts/hook_scan.py <root> --home` lists them) | It runs on every turn, whatever the turn is about; three stop hooks are three rituals per reply, and a prompt hook can fire on text the user never wrote (an agent message, a task notice) | Scope it to the work it guards; make it read only the user's own words; keep each misfire as a test case |
+| Global set carrying project rules | One product's paths, one tool's manual, one repository's steps in the set every folder loads | Every session pays for it and weighs rules that cannot apply | Move it to that project's file or a skill; leave one pointer line |
+| History in a loaded file | A change log or a long header on the copy the host loads | Read every session, tells the agent nothing it acts on | Keep history in version control or a side file |
+| Setting against rule | The settings file's default model or effort differs from what the rules say leads | The setting wins silently | Make one follow the other, and say which |
+| Start-up notices | Flags, reminders or queue notes printed at session start and never cleared | Old state read as current | Expire or acknowledge them in code |
+| Listing size | Hundreds of skills or connectors listed, a handful used | Each name costs tokens every turn and blurs the choice | Switch off what nothing uses |
+
+## After an edit: look for the line that now disagrees
+
+Scoping one rule leaves its older twins standing. A set that says "checked once, when finished" in one line and "play-test every iteration" in another is worse than either alone, because the reader picks one arbitrarily. This happened in the audit this page came from: four contradictions entered with five relaxed lines.
+
+1. For each line changed, search the whole set, and every hook, for the same subject (the noun, the rule's id, its synonyms). Reconcile each hit in the same edit: scope it the same way, or name which line governs.
+2. Hand the edited set, with no background, to the smallest model that will load it and ask what it would do in the cases the edit was about. An answer of "unclear" or two different answers is a failing case; edit and ask again until it is clear.
+3. Count requirement against requirement too: a brevity rule beside required reply blocks, "smallest change" beside "more than the literal ask". Where both stay, say when each applies.
+
+## Continuity: can each agent read the others without the user carrying it
+
+Where several agents or sessions work for one person, that person becomes the courier the moment one agent says it cannot see another's work. Often it can, and did not look. This happened in the audit this page came from: an agent asked the user to attach another session's findings by hand while its own host offered a tool that lists sessions and reads their transcripts.
+
+1. For each pair of seats that share work, name the channel one uses to read the other: a session list and transcript reader, a message tool, a shared repository, a queue. Try it; a channel that was not tried is not a channel.
+2. Before any agent tells the user "I cannot reach that", it searches its full tool list, the deferred and unloaded tools included, for a session, transcript, message or device tool, and tries the nearest fit. A refusal on one route (a folder, a device) says nothing about the others.
+3. An ask to the user to carry something between agents names every route that was tried and what each returned. An ask without that list is the defect.
 
 ## Keep list
 
 Not every piece of structure is a patch. Keep, however much a pattern matches:
 
 - Required approvals and hard limits: credentials, spend, destructive or irreversible steps, anything public, a host's own permission check.
-- Rules that protect meaning and not effort: quoting the owner exactly, privacy, what may leave the project.
+- Rules that protect meaning and not effort: quoting the user exactly, privacy, what may leave the project.
 - Structure that covers a gap the model still has: no memory across sessions (so a status is re-read at its source), no view of another machine, no knowledge of what changed since training.
 - Checks that live in code and return a specific failure. These are the completion check the guidance asks for.
 - Steps whose order is the point: a lock before a write, a pull before an edit, a backup before a risky change.
 - Structure for the weaker models in the same system. A step list that hobbles the strongest model can be what keeps a small one on track. Split the rules by tier instead of loosening them for all.
-- A stated preference of the owner about how answers look. That is taste, not a patch.
+- A stated preference of the user about how answers look. That is taste, not a patch.
 
 ## Triage
 
-One entry per finding: the item; group A, B or C; severity (high: a large cost or a ceiling on what the agent can do; medium; low); the exact text or code with `file:line` and the expected effect on cost, time, accuracy or autonomy; and one action: remove, relax, replace with something lighter, or keep with the reason. Where the item is the owner's own stated rule, quote the rule and bring the change to the owner as a choice; do not apply it.
+One entry per finding: the item; group A, B or C; severity (high: a large cost or a ceiling on what the agent can do; medium; low); the exact text or code with `file:line` and the expected effect on cost, time, accuracy or autonomy; and one action: remove, relax, replace with something lighter, or keep with the reason. Where the item is the owner's own stated rule, quote the rule and bring the change to the user as a choice; do not apply it.
 
 ## Measure
 

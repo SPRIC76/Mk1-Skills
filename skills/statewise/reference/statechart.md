@@ -1,4 +1,4 @@
-`Version 1.0.0 | Parent: statecraft 1.0.0 | Path: statecraft/reference | Filename: statechart.md | Created: 2026-10-21 03:36 ET`
+`Version 1.0.0 | Parent: statewise 1.0.0 | Path: statewise/reference | Filename: statechart.md | Created: 2026-10-21 03:36 ET`
 
 # Drawing the statechart
 

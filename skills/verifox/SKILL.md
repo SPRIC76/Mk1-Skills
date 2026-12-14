@@ -3,13 +3,15 @@ name: verifox
 description: >-
   Verifox proves work before you call it done: drive it as a user would, prove its test can fail, grade the evidence, state the bound, check the feature map. Use before saying done, fixed or working, before repeating a helper's report, when the user says Verifox, or when a change touches a user-facing path. Not for a screenshot judged by eye.
 metadata:
-  version: "1.2.0.0"
-  updated: "2026-12-08"
+  version: "1.2.0.1"
+  updated: "2026-12-14"
   optional_dependency: a judge client, not included in this pack, installed beside this folder as judge-client/scripts/judge.py (reference/judge.md) - for --judge and the decision at --record only; everything else runs without it, and those two say by name when it is missing
   enforcement: load-bearing (this file) + runtime-enforced (scripts/featuremap.py, scripts/prove_fail.py)
 ---
 
 # Verifox: verify before done
+
+Proves your work before you call it done.
 
 You know what you meant to build, which is exactly what is under test, so reading
 your own diff again is not verification. Fire this the moment you are about to

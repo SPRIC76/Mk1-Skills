@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Version 1.0.0 | Deps: Python 3.10+, Java 11+, tla2tools.jar (TLA+ tools v1.7.4) | Parent: statecraft 1.0.0 | Path: statecraft/scripts | Filename: check.py | Created: 2026-10-21 03:30 ET
+# Version 1.0.0 | Deps: Python 3.10+, Java 11+, tla2tools.jar (TLA+ tools v1.7.4) | Parent: statewise 1.0.0 | Path: statewise/scripts | Filename: check.py | Created: 2026-10-21 03:30 ET
 """Run every model check in a model folder and say, law by law, what held and what broke.
 
 USAGE

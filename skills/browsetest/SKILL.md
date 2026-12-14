@@ -2,10 +2,12 @@
 name: browsetest
 description: Browsetest (measure in the browser) - a discipline for verifying visual work (layout, color, contrast, typography, hover placement, theme toggles, and a page's first load frame by frame) by measuring the rendered page instead of reading the stylesheet or judging a screenshot by eye. Use whenever a UI change is about to be reported as done, whenever a screenshot looks wrong or blank, whenever a flex or grid rule seems ignored, whenever a contrast or accessibility floor is claimed, before a third attempt at any color solve, and to play-test any change to what a page's load paints (a flash, a stand-in, a font swap, an empty slot on a first visit). Derived from seventy review rounds on a web app; every rule below cost at least one pass.
 metadata:
-  version: "1.0.0.1"
+  version: "1.0.0.2"
 ---
 
 # Browsetest
+
+Measures the page instead of trusting the screenshot.
 
 A stylesheet declaration proves the shape was authored, not that it was rendered.
 Occlusion, a parent's opacity, a running transition, a wrapper element and an

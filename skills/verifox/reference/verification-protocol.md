@@ -6,7 +6,7 @@ user reaches it. Every shortcut below the user's layer proves the shortcut works
 
 For anything about rendered appearance — geometry, color, contrast, occlusion,
 theme — stop here and use the `browsetest` skill (measure in the browser). For whether a test
-could have failed at all, use `testcatch`. This file is about behavior.
+could have failed at all, use `failfirst`. This file is about behavior.
 
 ## Web UI
 
