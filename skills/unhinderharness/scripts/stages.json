@@ -53,7 +53,7 @@
   {
    "id": "load",
    "aspect": "How much text loads before the first word",
-   "skill": "fitcheck",
+   "skill": "leanload",
    "script": "measure.py",
    "args": [
     "{root}"
@@ -85,7 +85,7 @@
   {
    "id": "tests",
    "aspect": "Tests and guards that were weakened or removed",
-   "skill": "testcatch",
+   "skill": "failfirst",
    "script": "floor_guard.py",
    "args": [
     "--repo",
@@ -109,7 +109,7 @@
   {
    "id": "exposure",
    "aspect": "Secrets, private paths and personal details in what the public can see",
-   "skill": "leakcatch",
+   "skill": "leakproof",
    "script": "exposure_scan.py",
    "args": [
     "--repo",
@@ -121,7 +121,7 @@
   {
    "id": "native",
    "aspect": "Custom pieces the platform now does itself",
-   "skill": "native-fit",
+   "skill": "builtin",
    "read": [
     "SKILL.md"
    ]

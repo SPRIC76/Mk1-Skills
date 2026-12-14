@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0.0"
   updated: "2026-12-14"
   works-with: any agent that reads SKILL.md; scripts need python 3.9+ and nothing else
-  optional_dependency: each stage's own skill, installed beside this folder (promptaudit, fitcheck, costcatch, skillshaper, testcatch, verifox, leakcatch, native-fit, routecraft). A stage whose skill is absent is reported NOT RUN and the rest still run.
+  optional_dependency: each stage's own skill, installed beside this folder (promptaudit, leanload, costcatch, skillshaper, failfirst, verifox, leakproof, builtin, routecraft). A stage whose skill is absent is reported NOT RUN and the rest still run.
 ---
 
 # Unhinderharness
@@ -30,13 +30,13 @@ A setup is audited in parts by different tools: one reads the instruction text, 
 | hooks | Hooks that run on every turn; the default model the settings file sets | promptaudit | script |
 | structure | Stacked checks, forced steps, required delegation, fixed roles, one rule set for unlike models | promptaudit, its harness page | by hand |
 | conflicts | Lines that disagree, above all after an edit | promptaudit, its harness page | by hand |
-| load | How much text loads before the first word | fitcheck | script |
+| load | How much text loads before the first word | leanload | script |
 | spend | Where the spend went, and the one lever to test | costcatch | script |
 | skills | Every skill valid, loadable, with a trigger that reaches the listing | skillshaper | script, once per skill |
-| tests | Tests and guards weakened or removed | testcatch | script |
+| tests | Tests and guards weakened or removed | failfirst | script |
 | claims | What is said to work, against proof | verifox | script |
-| exposure | Secrets and private details the public can see | leakcatch | script |
-| native | Custom pieces the platform now does itself | native-fit | by hand |
+| exposure | Secrets and private details the public can see | leakproof | script |
+| native | Custom pieces the platform now does itself | builtin | by hand |
 | routing | Which model and effort each kind of work gets | routecraft | by hand |
 | connections | Connectors, plugins and tools loaded and never used | promptaudit, its patterns page | by hand |
 | walls | Hard limits enforced in code, or only written down | promptaudit, its patterns page | by hand |
