@@ -15,6 +15,8 @@ metadata:
 
 # Unhamperharness
 
+Audits your whole agent setup in one pass.
+
 One pass over a whole agent setup, so nothing is audited twice and nothing is skipped without saying so.
 
 A setup is audited in parts by different tools: one reads the instruction text, one measures load, one checks the tests. Run alone, each leaves the others' ground uncovered, and nobody can say what the whole looks like. This skill is the order of work and the one report. It does no auditing of its own: every stage belongs to the skill that already covers it.

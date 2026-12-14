@@ -14,6 +14,8 @@ metadata:
 
 # Skilldock: install a skill from a skills repository
 
+Installs a skill in one step, and keeps the old one.
+
 The same steps for every install, swap and retire. The script does the moving and
 linking; the checks after it stay by hand because they read the host.
 

@@ -57,7 +57,7 @@ Verifox, Testcatch and Browsetest each work alone, and they work well together: 
 | [DevCom5](skills/devcom5/SKILL.md) | What the project knows about itself. |
 | [Synk182](skills/synk182/SKILL.md) | Keeps two copies in agreement. Writes nothing until you approve, and backs up each file first. |
 | [Solid8](skills/solid8/SKILL.md) | Unifies without losing meaning. Archive first. |
-| [Skilldock](skills/skilldock/SKILL.md) | Installs a skill in one step. The old copy is kept, never deleted. |
+| [Skilldock](skills/skilldock/SKILL.md) | Installs a skill in one step, and keeps the old one. |
 
 ### Watch the spend
 
