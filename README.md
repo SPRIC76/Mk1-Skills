@@ -26,7 +26,7 @@ Every skill has its own download. A pack is a set that also comes as one downloa
 | [Promptaudit](skills/promptaudit/SKILL.md) | Finds instructions that went stale. |
 | [Hillgate](skills/hillgate/SKILL.md) | Proves a change helped before you keep it. |
 | [Fitcheck](skills/fitcheck/SKILL.md) | Keeps every turn's instructions lean. |
-| [Unhamperharness](skills/unhamperharness/SKILL.md) | Audits your whole agent setup in one pass. |
+| [Unhinderharness](skills/unhinderharness/SKILL.md) | Audits your whole agent setup in one pass. |
 
 ### Plan before you build
 

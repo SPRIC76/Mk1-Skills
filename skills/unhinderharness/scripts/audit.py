@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Version 0.1.0.0 | Deps: python 3.9+ stdlib only; each stage's own skill, optional | Parent: unhamperharness/SKILL.md | Path: unhamperharness/scripts | Filename: audit.py | Created: 2026-12-08 18:46 ET
+# Version 0.1.0.0 | Deps: python 3.9+ stdlib only; each stage's own skill, optional | Parent: unhinderharness/SKILL.md | Path: unhinderharness/scripts | Filename: audit.py | Created: 2026-12-08 18:46 ET
 """Runs a whole-platform audit end to end: every stage in stages.json, one report, one RESULT line.
 
 WHAT: for each stage, finds the skill that covers it in the skills home, runs that skill's own

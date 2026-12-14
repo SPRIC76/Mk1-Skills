@@ -1,9 +1,9 @@
 ---
-name: unhamperharness
+name: unhinderharness
 description: >-
   Runs a whole audit of an agent setup in one pass: instructions, the harness
   that runs agents, load, spend, skills, tests, claims, exposure, routing and
-  hard limits. Use when the user says Unhamperharness, or asks for a platform
+  hard limits. Use when the user says Unhinderharness, or asks for a platform
   audit, a full audit, a harness audit of everything, or a health check of the
   whole agent system. Not for one aspect alone; use that aspect's own skill.
 metadata:
@@ -13,7 +13,7 @@ metadata:
   optional_dependency: each stage's own skill, installed beside this folder (promptaudit, fitcheck, costcatch, skillshaper, testcatch, verifox, leakcatch, native-fit, routecraft). A stage whose skill is absent is reported NOT RUN and the rest still run.
 ---
 
-# Unhamperharness
+# Unhinderharness
 
 Audits your whole agent setup in one pass.
 
