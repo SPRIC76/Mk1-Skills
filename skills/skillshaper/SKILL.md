@@ -14,8 +14,8 @@ description: >
   exists, no stale sandbox paths), then always produces both a .skill and a
   versioned .zip.
 metadata:
-  version: "1.7.0"
-  updated: "2026-12-08"
+  version: "1.8.0"
+  updated: "2026-12-15"
 ---
 
 # Skillshaper — Packaging & Quality Standards
@@ -89,6 +89,8 @@ python scripts/validate_skill.py <skill-folder> [--strict]
 - a UTF-8 BOM in SKILL.md or any other text file the package ships, root-level ones included (a `.ps1` excepted: Windows PowerShell reads a UTF-8 script by its BOM; a `.md` or `.ps1` whose first line is `#!` is not run by it)
 - a text file outside `references/`, `scripts/` and `assets/` (`LICENSE`, `README.md`) that is not UTF-8
 - in SKILL.md and every other text file the package ships: sandbox paths from one hosted surface (a `/mnt/…` path), paths from a former user account (any letter case), tool names only one surface has
+
+**Hosts differ after validation.** A skill validates but does not fire on one host, or a host needs a change to a name, a description or a body: read `references/hosts.md` first. It holds what each host lists before it picks a skill, what it keeps after the skill loads, and what it refuses, each with the page and the date it was read.
 
 **Why the description carries the most weight:** it is the only text a model sees when deciding whether to load a skill. Trigger phrases written in the body are invisible at that moment. Put every "when to use" in the description, and make it a little pushy — models tend to load a skill too rarely rather than too often.
 
