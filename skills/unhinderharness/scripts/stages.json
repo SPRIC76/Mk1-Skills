@@ -58,7 +58,7 @@
    "args": [
     "{root}"
    ],
-   "flag": "FAIL"
+   "flag": "(?m)^FLAG\\s|FAIL"
   },
   {
    "id": "spend",
