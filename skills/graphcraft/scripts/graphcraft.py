@@ -794,7 +794,7 @@ _JS_EXPORT = re.compile(r"^\s*export\s+(?:default\s+)?(?:async\s+)?"
                         r"(?:function\*?|class|const|let|var)\s+([\w$]+)", re.M)
 _JS_ROUTE_DIRS = {"pages", "routes"}
 # A whole string that is a file name: a build script reads
-# static/parser-app.jsx through path.join(__dirname, 'static', 'parser-app.jsx').
+# static/app.jsx through path.join(__dirname, 'static', 'app.jsx').
 _JS_FILE_LIT = re.compile(r"^(?:\.{1,2}/)*[\w][\w./-]*\.(?:html?|css|js|jsx|ts|tsx|mjs|cjs|json|md|txt|csv|ya?ml|toml|sql|svg)$")
 
 
