@@ -12,8 +12,8 @@ description: >-
   audit or measure a trial. Not for the cost of an app that calls the Claude API itself
   (an API cost review), nor for proving a change works (a verification tool).
 metadata:
-  version: "1.0.0.2"
-  updated: "2026-12-09"
+  version: "1.0.0.3"
+  updated: "2026-12-15"
 ---
 
 # Costcatch — what the harness costs, and where to cut
