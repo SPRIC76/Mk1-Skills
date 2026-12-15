@@ -15,8 +15,8 @@ description: >-
   news with no routing decision.
 license: Freeware
 metadata:
-  version: "1.0.0.1"
-  updated: "2026-11-12"
+  version: "1.1.0.0"
+  updated: "2026-12-15"
 ---
 
 # Routecraft
@@ -128,6 +128,22 @@ Steps:
    - `...cheaper-rung trial is due`: schedule a step-down trial (below).
 
 A step-up during a task changes that task only. The table itself changes only through a trial.
+
+## Reviews, hand-offs and spent allowance
+
+- **A review runs on a different model** from the one that did the work, of the same class
+  or stronger. Small or mid-model work is reviewed by a mid or large model; work from the
+  strongest class is reviewed only by another model of that class. Coordinating, advising
+  and re-checking stay with the strongest class.
+- **One table for every kind of handover.** Assignments, reviews, retries and hand-offs all
+  look the route up again, with the live state: which hosts are open and how much of each
+  one's allowance is left. No host order is fixed; the one with room takes the work.
+- **Spent allowance never lowers the bar.** When the routed model's window runs out
+  mid-task, move to another model of the same class or stronger, or wait for the reset;
+  never finish lead work on a weaker one.
+- **A new model joins the ladder the day it is seen** in use: `route rung add` with its exact
+  id, its class read from a public benchmark (with the date read), and a trial at the next
+  due sweep before any route moves to it.
 
 ## The step rules
 
