@@ -1,6 +1,6 @@
 # Version 1.0 | Deps: Python 3 stdlib | Parent: costcatch (baseline.py, attribute.py, window_cost.py) | Path: costcatch/scripts | Filename: prices.py | Created: 2026-11-05 16:33 ET — the one price table the three scripts share; Haiku 5.5 with its long-prompt tier; Sonnet 5.5's cache read corrected to $0.10
 """$ per million tokens: (input, output, cache read), Anthropic list prices read on
-platform.claude.com (models overview, pricing) on 2026-11-05. Cache writes derive from
+platform.claude.com (models overview, pricing) on 2026-11-05; Fable 5.2 added 2026-12-15. Cache writes derive from
 input: 5-minute writes 1.25x, 1-hour writes 2x (Haiku 5.5's 5-minute write is $0.125,
 which is 1.25 x $0.10). Order matters: a longer id sits before the shorter id it
 begins with, so claude-opus-5-5 is matched before claude-opus-5.
@@ -9,7 +9,8 @@ LONG: Haiku 5.5 reprices a whole request whose prompt (input + cache reads + cac
 writes) is over 100K tokens: $0.50 input, $2.50 output, $0.05 cache read."""
 
 PRICES = {
-    "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-fable-5-1": (10.0, 50.0, 0.25),
+    "claude-opus-5-5": (4.0, 20.0, 0.20), "claude-fable-5-2": (8.0, 40.0, 0.20),
+    "claude-fable-5-1": (10.0, 50.0, 0.25),
     "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
     "claude-opus-5": (5.0, 25.0, 0.50), "claude-sonnet-5": (2.0, 10.0, 0.20),
     "claude-haiku-4-5": (1.0, 5.0, 0.10),
