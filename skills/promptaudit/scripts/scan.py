@@ -4,7 +4,8 @@
 
 WHAT: finds the instruction text an agent loads (CLAUDE.md, AGENTS.md, rule files, skills,
 subagents, commands), then runs the greppable signals of a dated-pattern audit: pressure
-language, thinking scaffolds, retired model ids, request-parameter fossils, output caps,
+language, thinking scaffolds, requests to show reasoning, blanket style and care rules,
+broad approval gates, trigger phrases piled in a description, retired model ids, request-parameter fossils, output caps,
 paragraphs repeated across files, named paths that no longer exist, and history stacked in
 a file's first line. Prints one finding per line with file:line, and ends in a RESULT line.
 WHEN: first step of a prompt audit, and again after each change, so the count only falls.
@@ -19,8 +20,8 @@ from collections import defaultdict
 
 SKIP = {".git", "node_modules", "__pycache__", "worktrees", "rollback", "upstream", "archive", "retired"}
 NAMES = {"claude.md", "claude.local.md", "agents.md", "gemini.md", ".cursorrules", "skill.md",
-         "copilot-instructions.md"}
-DIRS = ("rules", "agents", "commands", "output-styles")  # under .claude/ or .cursor/
+         "copilot-instructions.md", ".windsurfrules", ".clinerules"}
+DIRS = ("rules", "agents", "commands", "output-styles")  # under .claude/, .cursor/ or .windsurf/
 
 # (id, regex, why) - the signals of Anthropic's published prompt-audit, kept as data
 SIGNALS = [
@@ -41,6 +42,10 @@ SIGNALS = [
     ("grader", r"you will be graded|hidden tests?", "describe the requirement, never the grader"),
     ("verify-ritual", r"double[- ]check|triple[- ]check|verify (it |this |that )?(again|twice)|re-?check (it |this )?after every|look (it|the \w+) up again", "verification ritual; current models check their own work, so verify finished work once against stated completion criteria"),
     ("forced-delegate", r"(always|must) (delegate|hand off)|hand (the|this|every) (job|task|work)[^\n]{0,40}(sub-?agent|specialist)|required to (delegate|use (a|the) sub-?agent)", "mandatory delegation; offer the sub-agent and say when it pays, never require it"),
+    ("reasoning-echo", r"(show|write out|explain) your (reasoning|thinking|thought process|chain of thought)", "asks the model to show its reasoning; drop it where thinking is native, keep it where the explanation is the output"),
+    ("blanket-style", r"\bbe (concise|brief|terse)\b(?=\s*(?:[.!;]|$))|\bdrop (articles|filler words)\b", "a blanket style rule; scope it to the output it serves, or say what the reader needs"),
+    ("generic-care", r"(\bbe (extra|very|especially) (careful|diligent)|take extra care|pay close attention)(?=\s*(?:[.!;]|$)|\s+with (this|it|that)\b)", "care without a named risk; name what can go wrong"),
+    ("approval-gate", r"(get|ask for|require|wait for|needs?) (my |the user'?s |user |explicit )?(approval|permission|confirmation|sign-?off) (before|prior to)", "a category approval gate; keep it where it names a destructive or outward action, and flag it rather than loosen it"),
     ("no-exception", r"no exceptions|without exception|mandatory, every", "absolute phrasing used as volume; keep it for true hard limits and give the reason"),
     ("migration-relative", r"\b(now works differently|no longer|also counts)\b", "a diff against a prompt version the model never saw"),
 ]
@@ -53,7 +58,9 @@ def walk(root):
         parts = set(d.replace("\\", "/").split("/"))
         for f in fs:
             low = f.lower()
-            ok = low in NAMES or (low.endswith((".md", ".mdc")) and parts & {".claude", ".cursor"} and any(x in parts for x in DIRS))
+            ok = low in NAMES or (low.endswith((".md", ".mdc")) and parts & {".claude", ".cursor", ".windsurf", ".cline"} and any(x in parts for x in DIRS))
+            ok = ok or (low.endswith((".md", ".txt")) and ".clinerules" in parts)
+            ok = ok or (low.endswith(".instructions.md") and ".github" in parts)
             if ok:
                 yield os.path.join(d, f)
 
@@ -89,6 +96,9 @@ def scan(root, target_ids=None):
         first = lines[0] if lines else ""
         if len(first) > 600 and not first.startswith("---"):
             out.append((rel, 1, "history-header", f"first line is {len(first)} chars; change history belongs in git"))
+        d = re.search(r"\A---\s*\n.*?^description:(.*?)(?=^[\w-]+:|^---\s*$)", t, re.M | re.S)
+        if d and sum(" " in q for q in re.findall(r'"([^"\n]{2,60})"', d.group(1))) >= 5:
+            out.append((rel, 1, "trigger-list", "the description piles up quoted trigger phrases; name the kinds of intent instead"))
         in_fm = False
         for n, line in enumerate(lines, 1):
             if line.strip() == "---":

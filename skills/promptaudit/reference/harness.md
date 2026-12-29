@@ -18,6 +18,22 @@ A harness is everything around the model: the instruction files, the tools, the 
 | C | No clock | A timeout with no elapsed time the agent can read | It starts work it cannot finish, or stops with time left | Show elapsed time against the limit |
 | C | Boosters | IMPORTANT, MUST, CRITICAL, "be extra careful", and lowercase absolutes used for weight ("never", "no exceptions" on preferences) | An uncalibrated effort signal; when everything is absolute the true limits are hidden (article: +11%) | Set effort with the platform's control; raise effort before adding instructions; keep absolutes for true limits |
 
+## Request-building code
+
+For an app or harness that calls a model API, read the code as well as the text. Check each against the platform's current documentation.
+
+| Look for | Why it matters | Fix |
+|---|---|---|
+| Parameters, headers or response schema keywords the API has retired or never supported | Errors or silent no-ops | Remove, with the retry code around them |
+| Thinking or reasoning settings and output-token limits sized for an older model | Cut-off answers or wasted budget | Use the current control; size from real outputs |
+| Code that edits or re-orders earlier turns | Breaks preserved reasoning and the prompt cache | Append only |
+| Changing text placed ahead of fixed text | Every request misses the cache | Fixed first, changing last |
+| User or tool text placed where instructions go | It is obeyed as instruction | Move it to the data position |
+| Compaction summaries shown to people | Written for the model, reads as noise | Keep internal |
+| A model executing a plan that is already deterministic | A call per step for work a loop does | Count the model call sites; replace with code |
+| Specialist sub-agents that repeat each other | Same reading paid twice | One agent, or divide by the context each needs |
+| No record of tokens per task | Nothing to compare a change against | Log usage per task |
+
 ## What is missing, not what is extra
 
 An unattended run needs a way to say that its environment is broken: a file that is not there, a credential that fails, a tool that returns nothing with no error. Without it the run works around the fault and the user never learns of it. Check that one exists, that the prompt names it, and that someone reads what it collects. Kept reports are evidence for the next audit.
