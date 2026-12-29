@@ -1,13 +1,13 @@
 ---
-name: graphcraft
-description: "Graphcraft builds a deterministic dependency graph of a repository: what uses what, how A reaches B, what a change breaks and which tests to run, load-bearing files, import cycles, a reading tour and an HTML view. Use for what depends on what, change impact, tests a change needs, or where to start reading a codebase. Not for how code works, exact strings, diagrams or proving a feature works."
+name: ripplemap
+description: "Ripplemap builds a deterministic dependency graph of a repository: what uses what, how A reaches B, what a change breaks and which tests to run, load-bearing files, import cycles, a reading tour and an HTML view. Use for what depends on what, change impact, tests a change needs, or where to start reading a codebase. Not for how code works, exact strings, diagrams or proving a feature works."
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-12-14"
+  version: "1.0.1.0"
+  updated: "2026-12-15"
   works-with: any agent that reads SKILL.md; the script needs Python 3.10+, git optional
 ---
 
-# Graphcraft — what depends on what
+# Ripplemap — what depends on what
 
 Shows what a change can break before you make it.
 
@@ -15,7 +15,7 @@ The feature map says what a project can do. The graph says what its files do to
 each other: before changing shared code, ask it what the change can break and which
 tests to run, then drive those — the graph finds them, it does not verify them.
 
-| Question | Command (`scripts/graphcraft.py … --project <dir>`) | What it reads back |
+| Question | Command (`scripts/ripplemap.py … --project <dir>`) | What it reads back |
 |---|---|---|
 | What does this file use, and who uses it? | `explain <file\|symbol>` | imports out, importers in (tests marked), externals with stdlib told apart, what did not resolve |
 | How does A reach B? | `path <a> <b>` | the shortest chain, each hop with its kind and line; the reverse chain when only that exists |
@@ -53,7 +53,7 @@ drive-and-read-back loop of a verify-before-done skill.
 
 ## Files
 
-- `scripts/graphcraft.py` — the dependency graph: `explain`, `path`, `affected [--since]`, `hubs`, `cycles [--links] [--fail-on-cycles]`, `clusters`, `tour`, `html`, `json`; `--graph` answers from a saved export, `--inferred` adds name-matched calls
+- `scripts/ripplemap.py` — the dependency graph: `explain`, `path`, `affected [--since]`, `hubs`, `cycles [--links] [--fail-on-cycles]`, `clusters`, `tour`, `html`, `json`; `--graph` answers from a saved export, `--inferred` adds name-matched calls
 
 ---
 

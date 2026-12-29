@@ -1,6 +1,6 @@
-# Graphcraft 1.0.0.0 | Python 3.10+ standard library, git optional
+# Ripplemap 1.0.1.0 | Python 3.10+ standard library, git optional
 # -*- coding: utf-8 -*-
-"""graphcraft.py - a deterministic dependency graph of a repository, and the
+"""ripplemap.py - a deterministic dependency graph of a repository, and the
 questions only a graph answers in one step.
 
 WHAT IT READS (locally, no model, no network)
@@ -54,9 +54,9 @@ WHAT IT WILL NEVER DO
     graph is refused (exit 2).
 
 USAGE
-    python graphcraft.py affected app.py --project C:\\path\\to\\project
-    python graphcraft.py affected --since origin/main --project .
-    python graphcraft.py html --out graph.html --project .
+    python ripplemap.py affected app.py --project C:\\path\\to\\project
+    python ripplemap.py affected --since origin/main --project .
+    python ripplemap.py html --out graph.html --project .
 """
 import argparse
 import ast

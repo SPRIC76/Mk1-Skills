@@ -44,7 +44,7 @@ Every skill has its own download. A pack is a set that also comes as one downloa
 | [Verifox](skills/verifox/SKILL.md) | Proves your work before you call it done. |
 | [Failfirst](skills/failfirst/SKILL.md) | Writes tests that actually go red when it breaks. |
 | [Browsetest](skills/browsetest/SKILL.md) | Measures the page instead of trusting the screenshot. |
-| [Graphcraft](skills/graphcraft/SKILL.md) | Shows what a change can break before you make it. |
+| [Ripplemap](skills/ripplemap/SKILL.md) | Shows what a change can break before you make it. |
 | [Leakproof](skills/leakproof/SKILL.md) | Finds what your public face shouldn't show. |
 
 Verifox, Failfirst and Browsetest each work alone, and they work well together: Verifox names what to check, and Browsetest and Failfirst keep that check honest.
