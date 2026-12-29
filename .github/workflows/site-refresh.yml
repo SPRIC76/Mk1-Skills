@@ -1,0 +1,60 @@
+# Wakes the mk1made.us build twice a day so the download counts it shows stay fresh. The site reads GitHub's counts when it is
+# built; this job reads the same totals, and only when they changed since its last run does it ask the site's host to build again.
+# Needs one repository secret, RENDER_DEPLOY_HOOK (the site host's deploy-hook address). Nothing else is read or written here.
+name: site-refresh
+on:
+  schedule:
+    - cron: "41 9 * * *"
+    - cron: "41 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add up the downloads
+        id: total
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          total=0
+          for repo in Mk1-Skills KIT; do
+            n=$(gh api --paginate "repos/SPRIC76/$repo/releases?per_page=100" --jq '[.[].assets[].download_count] | add // 0' | awk '{s+=$1} END{print s+0}')
+            total=$((total + n))
+          done
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "downloads in all releases: $total"
+      # A saved marker named for the total: found means the site was already asked to build at this total.
+      - name: Was the site already built at this total
+        id: seen
+        uses: actions/cache@v4
+        with:
+          path: .site-refresh
+          key: site-refresh-${{ steps.total.outputs.total }}
+      - name: Ask the site to build again
+        if: steps.seen.outputs.cache-hit != 'true'
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          TOTAL: ${{ steps.total.outputs.total }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "RESULT: FAIL the RENDER_DEPLOY_HOOK secret is not set on this repository"
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 -X POST "$HOOK") || code=000
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "RESULT: FAIL the host answered $code"
+            exit 1
+          fi
+          mkdir -p .site-refresh
+          echo "$TOTAL" > .site-refresh/total
+          echo "RESULT: OK the site is building, $TOTAL downloads counted"
+      - name: Nothing changed
+        if: steps.seen.outputs.cache-hit == 'true'
+        run: |
+          echo "RESULT: OK no download count changed since the last build, nothing asked"
