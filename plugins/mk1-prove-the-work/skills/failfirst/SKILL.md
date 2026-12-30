@@ -1,6 +1,6 @@
 ---
 name: failfirst
-description: Failfirst - how to write a test, guard or checker rule that will actually go red when the thing it protects is broken, prove it with a re-injection probe, and hold the test floor with floor_guard.py. Use when adding or reviewing any test, lint rule, assertion, safety check or regression case; before writing a test body, to name the break it catches; when an expected value is built by the code under test; when a test passes on the first run with no drama; when a fix turns an existing test red; when a design ruling is reversed; when a check has started failing every time; and before calling a change safe or reviewing any change that touches tests, test config or CI, a helper agent's included - a new skip, noqa or ts-ignore, a test or assertion gone, a tolerance or timeout loosened, a CI step dropped. Not for proving a change works end to end (a verification tool). Derived from one project's rule files, where each pattern below let a defect ship under a green run.
+description: Failfirst - how to write a test, guard or checker rule that will actually go red when the thing it protects is broken, prove it with a re-injection probe, and hold the test floor. Use when adding or reviewing any test, lint rule, assertion, safety check or regression case; before writing a test body, to name the break it catches; when an expected value is built by the code under test; when a test passes on the first run with no drama; when a fix turns an existing test red; when a design ruling is reversed; when a check has started failing every time; and before calling a change safe or reviewing any change that touches tests, test config or CI, a helper agent's included - a new skip, noqa or ts-ignore, a test or assertion gone, a tolerance or timeout loosened, a CI step dropped. Not for proving a change works end to end (a verification tool). Derived from one project's rule files, where each pattern below let a defect ship under a green run.
 metadata:
   version: "1.0.0.2"
   credits: "floor-guard contract (diff scoped, exit 0/1/2, 2 never clean) from addyosmani/agent-skills skills/constraint-driven-development/references/floor-guard.md @ 2686b620fc1fed2e8f60c704839c766b8594c6b6 (MIT); name the break, no mirror assertions and the mutation check from obra/superpowers skills/test-driven-development/writing-good-tests.md @ 8ca22dba9a94f28898bbce59f2537ff4d87c747d (MIT). Rewritten in its author's words and built as original code; no text or code copied."
@@ -18,9 +18,7 @@ a real defect.
 
 This folder is a skill in the Agent Skills format: any agent that reads SKILL.md
 can use it, in any language's test suite, and nothing here assumes one host, one
-editor or one install path. `scripts/floor_guard.py` uses the Python standard
-library and git only, runs from wherever the folder sits, and depends on no other
-skill.
+editor or one install path. It depends on no other skill.
 
 ## In the chain
 
@@ -36,9 +34,8 @@ hand.
   yet proof the work works; that tool drives the work and grades the evidence.
 - **Returns:** to a skill-packaging standard when a test shows the skill's
   shape is wrong, and to a native-calibration check when a retirement drops
-  checks. Each drop the retirement causes goes in `.floor-guard.json` as
-  `replaced`, `by` the native feature, and its why names the calibration entry
-  that retired it; it is never read as a lowered floor.
+  checks. Each drop is written down with what replaced it, so it is never read as
+  a lowered floor.
 
 ## Before the body: name the break
 
@@ -99,59 +96,36 @@ red. Rules for the probe:
   changes nothing, and the rule stays green for no reason. Assert the target
   occurs exactly once before replacing and that the bytes differ after, then
   assert the red message itself, not only a non-zero exit (a static site:
-  a `make_logo.py --check` probe replaced a string the file did not
+  a logo check's probe replaced a string the file did not
   hold, and only its own byte check caught it).
 - **A rename probe must not leave the substring.** `fooZZ` still contains `foo`,
   so an `assertIn` stays green and the probe falsely accuses a good rule. Rename to
   something disjoint.
 - **Report MISSED honestly.** A probe that stays green is the finding.
 
-## Hold the floor: scripts/floor_guard.py
+## Hold the floor
 
 A change can lower the floor with every test still green: a new skip or `.only`, a
 `noqa` or `@ts-ignore`, a test or an assertion gone, a tolerance, timeout or retry
 count loosened, a CI step dropped or switched off, a test path excluded.
-`floor_guard.py` reads the change against its base (staged, unstaged and untracked
-alike) and lists each drop as file:line and kind.
 
-Run it:
+Look for those drops:
 
 - **before you call a change safe, done or ready;**
 - **whenever you review a change that touches tests, test config or CI, a helper
   agent's included.** Its "all tests pass" is a claim, and a skipped test passes.
 
-`python -B scripts/floor_guard.py --repo <repo>` compares with the merge-base of the
-upstream, else main, else master; `--base <ref>` picks another.
+Read the whole difference from the branch you started from, staged, unstaged and new
+files alike, and list each drop with its file and line.
 
-
-- **Exit 0:** the floor held. **Exit 1:** it dropped; each drop is listed with the
-  ledger line that would grandfather it. **Exit 2:** it could not check (not a
-  repository, no base, a git error, a bad ledger - a key it does not take or one
-  of the wrong type, such as a ceiling that is not a whole number, named - a bad
-  flag).
-- **Exit 2 is never clean.** It is a question nobody answered, not a pass. Fix what
-  stopped it and run it again; never report "no drops" off a 2. The last line is
-  always `RESULT: PASS`, `FAIL` or `ERROR`; read that line, not the scrollback.
-- **A drop that is the point of the change** goes in `.floor-guard.json` at the
-  repository root, with a verdict and a why (`moved` and `replaced` also name
-  `by`). An entry without a reason fails, an entry that matches no drop is stale
-  and fails, the same entry twice fails, and the ceiling only comes down; `about`
-  is free text for the reader, never read by the guard. The shape
-  is a production-supersession ledger: a test that fails on any silent loss unless
-  a fixture names the verdict and the reason. An entry written to turn
-  the run green is the rule edited to pass: the reason has to be true.
-- **A finding is a question, not a verdict.** One project's first run (five
-  commits) named two: two README assertions folded into one share-card check, and
-  a test rewritten after a ruling was reversed. Both want a ledger line (`replaced`,
-  by the new check), not a revert.
-- **Read its green for what it is.** It is regular expressions over lines: it
-  catches the cheap road to green, not a determined hand. It reads numbers only in
-  tests, test config and CI, because a product timeout raised is a product
-  decision. Its own fixtures read as suppressions, so a repository that carries it
-  lists `*floor_guard*.py` under the ledger's `ignore`. The full bounds are in its
-  docstring.
-- **It is read-only,** down to `.git/index`. Its first build's `git diff` rewrote
-  the index whenever a file's timestamp had moved; git's auto-refresh is off now.
+- **A check you could not run is not a pass.** No base to compare with, or a diff you
+  could not read, is a question nobody answered. Say so; never report "no drops".
+- **A drop that is the point of the change** is written down where the project keeps
+  such records, with a verdict and a why (moved or replaced also names what replaced
+  it). A reason written to turn the run green is the rule edited to pass: it has to
+  be true.
+- **A finding is a question, not a verdict.** Two checks folded into one, or a test
+  rewritten after a ruling was reversed, is a drop to record, not to revert.
 
 ## When a rule goes red
 

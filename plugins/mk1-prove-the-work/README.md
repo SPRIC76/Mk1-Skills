@@ -23,7 +23,9 @@ Add the plugin, open a project, then ask your assistant:
 
 ## What runs on your computer
 
-The skills are plain written instructions and a few Python scripts (Python 3.10 or newer, and git for some). A script runs only when your agent uses its skill. Nothing is sent to MK1. Leakproof opens a web address only when you give it one to check. Statewise's deeper check needs Java and the free TLA+ tools, which you download yourself.
+The skills are plain written instructions; none of them is a program. Your assistant follows them with the tools already on your computer. Nothing is sent to MK1. Leakproof reads only what the public can already see: your public repositories and web pages. Statewise's deeper check needs Java and the free TLA+ tools, which you get from their official page.
+
+The full editions, with helper programs, are on [GitHub](https://github.com/SPRIC76/Mk1-Skills).
 
 ## License
 

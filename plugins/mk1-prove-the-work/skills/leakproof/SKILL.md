@@ -7,8 +7,8 @@ description: >-
   to see what is public. Not for searching private notes.
 metadata:
   version: "1.0.0.0"
-  updated: "2026-12-14"
-  works-with: any agent that reads SKILL.md; the script needs Python 3.9+ and git, nothing else
+  updated: "2026-12-30"
+  works-with: any agent that reads SKILL.md and can search files and open web pages
 ---
 
 # Leakproof
@@ -17,19 +17,38 @@ Finds what your public face shouldn't show.
 
 Reads only what the public can read, and reports what should not be there.
 
-## Run
+## What to read
 
-```text
-python scripts/exposure_scan.py --repo <public clone> ... --url <page> ... \
-    --private-terms <file outside every tracked tree> --baseline <ledger.json> [--write-baseline] [--out <report.json>]
-```
+1. List the public repositories live and clone each to a scratch folder. Read every file
+   at the latest commit, and the whole history: added lines, commit messages and author
+   addresses. A value removed today can still sit in history.
+2. Open every public page, then its same-site links, scripts and downloads (open a
+   package and read each file in it), and read the response headers.
+3. Keep the list of private terms (a login, computer names, private repository names, a
+   personal email and name) outside every tracked folder. Match them; never print them.
 
-1. List the public repositories live and clone each to a scratch folder; pass every public page as `--url`.
-2. Keep the private-terms file (a login, host labels, private repository names, a personal email and name, one per line) outside every tracked tree. Its values are matched and never printed: a hit shows as `****`, an email only by its domain.
-3. First run: `--write-baseline`, then give every finding a `verdict` (`accepted` with a reason, `open` with its fix, `fixed` once it is gone) and a `reason`.
-4. Every later run exits 1 on a NEW finding or one marked `fixed` that is BACK. Lower the ledger's `CEILING` as findings are fixed; never raise it to pass.
-5. A commit address on a machine's local domain (`name@<pc>.local`) names that machine and is a finding; the host's no-reply address (on GitHub, `<id>+<login>@users.noreply.github.com`) is neutral and quiet, so agents committing to a public repository sign with it; an address on the reserved `.invalid` domain is quiet too, for a repository with no such host.
-6. Where gitleaks is installed, run `gitleaks git <clone> --redact` as well and add what it finds.
+## What counts as a finding
+
+| Kind | Look for |
+|---|---|
+| Secret | private key blocks; cloud, code host, AI, chat and payment service keys in their known shapes; sign-in tokens; any long quoted value assigned to a name that says it is secret |
+| Backend | home folder paths that carry a user name; environment files with real values; internal chat or session ids |
+| Development | local addresses with a port; test-mode sign-in keys; source maps; TODO notes; staging or preview links; a version history shipped to users |
+| Privacy | email addresses and private terms (show an email by its domain only) |
+| Security | missing transport, content-type, content-policy, referrer or framing protection headers; directory listings |
+| Credibility | filler text, "coming soon", broken links, unreachable pages |
+
+A commit address on a computer's local domain names that computer and is a finding. The
+code host's no-reply address is fine. Where a proven secret scanner is already installed,
+run it too and add what it finds.
+
+## The ledger
+
+1. First run: write every finding to a ledger (rule, place, a redacted excerpt), then give
+   each a verdict (`accepted` with a reason, `open` with its fix, `fixed` once gone).
+2. Every later run fails on a NEW finding, or one marked `fixed` that is BACK. Lower the
+   ledger's ceiling as findings are fixed; never raise it to pass.
+3. State what you did not read. A page you could not open is not a clean page.
 
 ## Handling
 
