@@ -81,6 +81,30 @@ TEXT_SUFFIXES = {".md", ".markdown", ".mdx", ".rst", ".adoc", ".tex", ".bib", ".
 RUN_SUFFIXES = {".sh", ".bash", ".zsh", ".py"}
 SHELL_SUFFIXES = {".sh", ".bash", ".zsh"}
 BOM = "\ufeff"  # named, never a literal: an editor or a paste can drop the invisible character without a visible diff
+# Third-party notice. The plain-scalar patterns and typing below, and the built-in reader's scalar scanning further
+# down, are copied or ported from PyYAML 6 (https://github.com/yaml/pyyaml), used under its MIT license:
+#
+#     Copyright (c) 2017-2021 Ingy döt Net
+#     Copyright (c) 2006-2016 Kirill Simonov
+#
+#     Permission is hereby granted, free of charge, to any person obtaining a copy of
+#     this software and associated documentation files (the "Software"), to deal in
+#     the Software without restriction, including without limitation the rights to
+#     use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+#     of the Software, and to permit persons to whom the Software is furnished to do
+#     so, subject to the following conditions:
+#
+#     The above copyright notice and this permission notice shall be included in all
+#     copies or substantial portions of the Software.
+#
+#     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+#     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+#     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+#     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+#     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+#     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+#     SOFTWARE.
+#
 # How PyYAML 6 (YAML 1.1) types a plain scalar, so the built-in reader agrees: its implicit-resolver patterns,
 # copied, and its constructors' arithmetic. Booleans come in exactly three spellings (yEs is text); a date is
 # only YYYY-MM-DD (2026-9-30 is text); 2026.09.30 and 1e3 are text.

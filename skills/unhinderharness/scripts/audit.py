@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse, datetime, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKIP = {".git", "node_modules", "__pycache__", "_archive", "_drafts", "archive", "retired", "worktrees"}
+SKIP = {".git", "node_modules", "__pycache__", "_archive", "_drafts", "archive", "retired", "worktrees", "rollback"}
 
 
 def last_line(text):

@@ -2,8 +2,8 @@
 name: leanload
 description: "Leanload audits harness efficiency: measures the instruction text that loads every turn, keeps there only what every turn needs and points at the rest. Use for Leanload, a harness efficiency audit, context load, always-on rules, or what global or project instructions load each turn. Not for rewriting text denser, product code, deleting a rule that did not fire, or a public release."
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-12-14"
+  version: "1.0.0.1"
+  updated: "2026-12-29"
   works-with: any agent that reads SKILL.md; the script needs Python 3.9+ and nothing else
 ---
 

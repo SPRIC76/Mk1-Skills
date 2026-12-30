@@ -15,7 +15,7 @@ import argparse
 import os
 import sys
 
-SKIP = {".git", "node_modules", "__pycache__", ".claude", "worktrees"}
+SKIP = {".git", "node_modules", "__pycache__", ".claude", "worktrees", "rollback"}
 CAP = 1500
 
 

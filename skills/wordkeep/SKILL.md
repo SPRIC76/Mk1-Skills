@@ -2,8 +2,8 @@
 name: wordkeep
 description: "Wordkeep keeps a workflow instruction in its original form and its layered reading, and builds a modular invocable (skill, script or check) in the same pass when a repeating step can be one. Use when the user hands a verbatim prompt, attachment or data to integrate or calibrate a workflow, when a resource row is added, or when a repeating manual step could become a tool for the wordkeeping. Not for ingesting a knowledge inbox, answering from a wiki, auditing harness cost, or proving a code change works."
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-12-14"
+  version: "1.0.0.1"
+  updated: "2026-12-29"
   works-with: any agent that reads SKILL.md; the script needs Python 3.9+ and nothing else
 ---
 
