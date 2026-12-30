@@ -12,7 +12,7 @@ import argparse, collections, datetime, glob, json, os, re, sys
 
 # $ per million tokens: input, output, cache read; the table is prices.py.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prices import PRICES, price, tiered, fable_share, FABLE_FLAG
+from prices import PRICES, price, tiered, fable_share, FABLE_FLAG, no_price
 BANDS = (50_000, 100_000, 200_000, 400_000, 700_000)
 
 ap = argparse.ArgumentParser()
@@ -180,6 +180,6 @@ out = {
     "unpriced_requests": dict(unpriced),
 }
 json.dump(out, sys.stdout, indent=1, default=str)
-sys.stderr.write("RESULT: %d requests, %d compactions, list-price cost $%.2f (Claude Code tally $%.2f), Fable %.0f%% of it%s\n"
+sys.stderr.write("RESULT: %d requests, %d compactions, list-price cost $%.2f (Claude Code tally $%.2f), Fable %.0f%% of it%s%s\n"
                  % (len(reqs), len(compactions), T, out["cost_usd_claude_code_tally_dedup"], out["fable_share"]["share"] * 100,
-                    " - FLAG: over %.0f%%, check which tasks your routing gives it" % (FABLE_FLAG * 100) if out["fable_share"]["flagged"] else ""))
+                    " - FLAG: over %.0f%%, check which tasks your routing gives it" % (FABLE_FLAG * 100) if out["fable_share"]["flagged"] else "", no_price(unpriced)))
