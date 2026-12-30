@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mk1-prove-the-work",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Proof before \"done.\" Six skills for running the work, testing what matters, and checking what the public will see.",
   "author": {
     "name": "MK1 Enterprise",
