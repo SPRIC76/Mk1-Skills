@@ -29,7 +29,7 @@ The full editions, with helper programs, are on [GitHub](https://github.com/SPRI
 
 ## Privacy
 
-The skills send nothing to MK1. [Privacy](https://github.com/SPRIC76/Mk1-Skills/blob/main/PRIVACY.md), also on [mk1made.us](https://mk1made.us/privacy).
+The skills send nothing to MK1. [What they read and keep](https://github.com/SPRIC76/Mk1-Skills/blob/main/plugins/mk1-prove-the-work/PRIVACY.md).
 
 ## License
 
