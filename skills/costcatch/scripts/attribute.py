@@ -12,7 +12,7 @@ It ignores the work an earlier compaction would lose, so it is an upper bound.""
 import argparse, collections, datetime, glob, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prices import price, tiered
+from prices import price, tiered, no_price
 ap = argparse.ArgumentParser()
 ap.add_argument("--since", help="YYYY-MM-DD or YYYY-MM-DDTHH:MM, UTC: requests on or after it")
 ap.add_argument("--until", help="same form: requests before it")
@@ -36,6 +36,7 @@ def when(d):
 
 seen = set()
 cause_n, cause_usd = collections.Counter(), collections.Counter()
+unpriced = collections.Counter()
 caps = {120_000: 0.0, 150_000: 0.0, 200_000: 0.0}
 cold = collections.defaultdict(lambda: [0, 0, 0.0])   # who -> [n, tokens, usd]
 for path in glob.glob(os.path.join(root, "**", "*.jsonl"), recursive=True):
@@ -67,6 +68,8 @@ for path in glob.glob(os.path.join(root, "**", "*.jsonl"), recursive=True):
                 continue
             seen.add(rid)
             p = price(model)
+            if not p and at and (not since or at >= since) and (not until or at < until):
+                unpriced[model] += 1
             cc = u.get("cache_creation") or {}
             w5 = cc.get("ephemeral_5m_input_tokens", 0) if cc else (u.get("cache_creation_input_tokens", 0) or 0)
             w1h = cc.get("ephemeral_1h_input_tokens", 0) if cc else 0
@@ -94,4 +97,5 @@ json.dump({"rewrite_causes": {k: [cause_n[k], round(cause_usd[k], 2)] for k, _ i
            "cold_starts": {k: {"n": v[0], "avg_tokens": v[1] // max(v[0], 1), "write_usd": round(v[2], 2)} for k, v in cold.items()}},
           sys.stdout, indent=1)
 print()
-sys.stderr.write("RESULT: %d large rewrites named, $%.2f\n" % (sum(cause_n.values()), sum(cause_usd.values())))
+sys.stderr.write("RESULT: %d large rewrites named, $%.2f%s\n"
+                 % (sum(cause_n.values()), sum(cause_usd.values()), no_price(unpriced)))

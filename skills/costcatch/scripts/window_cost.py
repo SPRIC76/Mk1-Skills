@@ -6,7 +6,7 @@ Prints requests, tokens by part, list-price cost, peak context and compactions.
 Prices from prices.py, as baseline.py; a request counts once by requestId."""
 import datetime, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prices import PRICES, price, tiered
+from prices import PRICES, price, tiered, no_price
 
 
 def when(s):
@@ -37,6 +37,7 @@ for f in files:
             reqs[rid] = (m.get("model", "?"), u)
 tot = {"in": 0, "out": 0, "read": 0, "w5": 0, "w1h": 0}
 usd, peak = 0.0, 0
+unpriced = {}
 for model, u in reqs.values():
     p = price(model)
     cc = u.get("cache_creation") or {}
@@ -46,8 +47,10 @@ for model, u in reqs.values():
     for k in tot:
         tot[k] += r[k]
     peak = max(peak, r["in"] + r["read"] + r["w5"] + r["w1h"])
+    if not p:
+        unpriced[model] = unpriced.get(model, 0) + 1
     if p:
         p = tiered(model, p, r["in"] + r["read"] + r["w5"] + r["w1h"])
         usd += (r["in"] * p[0] + r["out"] * p[1] + r["read"] * p[2] + r["w5"] * p[0] * 1.25 + r["w1h"] * p[0] * 2) / 1e6
 print(json.dumps({"requests": len(reqs), "tokens": tot, "usd": round(usd, 2), "peak_context": peak, "compactions": comp}))
-sys.stderr.write("RESULT: %d requests, list-price cost $%.2f\n" % (len(reqs), usd))
+sys.stderr.write("RESULT: %d requests, list-price cost $%.2f%s\n" % (len(reqs), usd, no_price(unpriced)))
