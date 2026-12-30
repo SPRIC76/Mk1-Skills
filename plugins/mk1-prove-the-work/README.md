@@ -27,6 +27,10 @@ The skills are plain written instructions; none of them is a program. Your assis
 
 The full editions, with helper programs, are on [GitHub](https://github.com/SPRIC76/Mk1-Skills).
 
+## Privacy
+
+The skills send nothing to MK1. [Privacy](https://github.com/SPRIC76/Mk1-Skills/blob/main/PRIVACY.md), also on [mk1made.us](https://mk1made.us/privacy).
+
 ## License
 
 Freeware: see LICENSE. Please link to [mk1made.us](https://mk1made.us) rather than rehosting.

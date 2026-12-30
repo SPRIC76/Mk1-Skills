@@ -24,14 +24,14 @@ Reads only what the public can read, and reports what should not be there.
    addresses. A value removed today can still sit in history.
 2. Open every public page, then its same-site links, scripts and downloads (open a
    package and read each file in it), and read the response headers.
-3. Keep the list of private terms (a login, computer names, private repository names, a
+3. Keep the list of private terms (an account name, computer names, private repository names, a
    personal email and name) outside every tracked folder. Match them; never print them.
 
 ## What counts as a finding
 
 | Kind | Look for |
 |---|---|
-| Secret | private key blocks; cloud, code host, AI, chat and payment service keys in their known shapes; sign-in tokens; any long quoted value assigned to a name that says it is secret |
+| Secret | private key blocks; cloud, code host, AI, chat and payment service keys in their known shapes; session passes; any long quoted value assigned to a name that says it is secret |
 | Backend | home folder paths that carry a user name; environment files with real values; internal chat or session ids |
 | Development | local addresses with a port; test-mode sign-in keys; source maps; TODO notes; staging or preview links; a version history shipped to users |
 | Privacy | email addresses and private terms (show an email by its domain only) |
@@ -52,7 +52,7 @@ run it too and add what it finds.
 
 ## Handling
 
-An active leak (a live key or credential, private data served now) goes to the owner at once with its fix. Removing anything public or rewriting history is destructive and waits for the owner's yes; anything else that changes a public face goes as one staged batch for the owner's go.
+An active leak (a live key, private data served now) goes to the owner at once with its fix. Removing anything public or rewriting history is destructive and waits for the owner's yes; anything else that changes a public face goes as one staged batch for the owner's go.
 
 ---
 
