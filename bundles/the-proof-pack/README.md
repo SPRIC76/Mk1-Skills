@@ -2,7 +2,7 @@
 
 Proves the work before anyone calls it done.
 
-**[Get them at mk1made.us](https://mk1made.us)**. Freeware. Works in any agent that reads `SKILL.md`.
+**[Get them at mk1made.us](https://mk1made.us)** or from the [latest release](https://github.com/SPRIC76/Mk1-Skills/releases/latest). Freeware. Works in any agent that reads `SKILL.md`. [Privacy](https://github.com/SPRIC76/Mk1-Skills/blob/main/PRIVACY.md)
 
 An agent skill pack. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. These three share one aim: an assistant verifies its own work before it says "done", and leaves evidence someone else can re-read. Each works installed alone.
 
@@ -20,7 +20,7 @@ Each skill works alone. Together, Verifox names what to check, and Browsetest an
 
 Each skill is a self-contained folder in the Agent Skills format: `SKILL.md`, with `scripts/`, `reference/` or `templates/` beside it where it needs them.
 
-1. Download any of the three from [mk1made.us](https://mk1made.us), or copy its folder from [`skills/`](../../skills/).
+1. Download any of the three from [mk1made.us](https://mk1made.us) or the [latest release](https://github.com/SPRIC76/Mk1-Skills/releases/latest), or copy its folder from [`skills/`](../../skills/).
 2. Copy any one of `verifox/`, `failfirst/` and `browsetest/`, or all three, into a skills folder your agent reads. The shared one comes first: `~/.agents/skills/` for every project, or a project's own `.agents/skills/` for that project alone.
 
 Some hosts read their own folder as well, or take an uploaded package. These are examples only, not a list of what is supported; any agent that reads `SKILL.md` folders can use the skills, from the folder its documentation names:
