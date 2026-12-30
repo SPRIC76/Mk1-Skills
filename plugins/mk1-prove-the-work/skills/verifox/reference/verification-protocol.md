@@ -10,9 +10,9 @@ could have failed at all, use `failfirst`. This file is about behavior.
 
 ## Web UI
 
-- **Drive the element in the map's `selector`, from the map's `entry`, after setting
-  its `precondition`.** Do not call the function; press the thing.
-- **Read the `observable` back from the page or the system, not from the click's own
+- **Drive the real element, from where a user starts, after setting up what has to
+  be true first.** Do not call the function; press the thing.
+- **Read the outcome back from the page or the system, not from the click's own
   return.** A click handler that resolves says the handler resolved. The cart being
   empty and an order row existing says checkout happened.
 - **Read a state's value and its visible effect, never only its presence.**
@@ -23,9 +23,9 @@ could have failed at all, use `failfirst`. This file is about behavior.
   announced.
 - **Wait on a condition, never on a duration.** A sleep long enough to pass today is
   a flake tomorrow and a false pass under load.
-- **Confirm the negative in the same run.** Press it twice if `must_not` says no
-  double submit. The second press is the test.
-- **Keyboard and click are two features.** Drive both when both are mapped. Shortcut
+- **Confirm the negative in the same run.** Press it twice where a double
+  submit must not happen. The second press is the test.
+- **Keyboard and click are two features.** Drive both when both exist. Shortcut
   scope matters: run it with focus in an input and outside one.
 - **Drive one error path.** Submit the form empty, or with the network refused. An
   app verified only on its happy path is verified for the case that rarely breaks.
@@ -90,7 +90,7 @@ still shows the new value after reload — tests persistence, not effect.
 
 ## When you cannot drive it
 
-Say so, in the report and in the map's `bound`. Then take the best grade honestly
+Say so, in the report. Then take the best grade honestly
 available and name why: no credentials, no test data, a third-party sandbox, a
 device you do not have. **A named gap is workable; a quiet ASSERTED dressed as
 verified is not.** Escalate the ones only the operator can unblock — and check

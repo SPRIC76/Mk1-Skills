@@ -13,13 +13,12 @@
 
 | The question | Default | Why |
 |---|---|---|
-| Can two things happening at once, retries, timeouts or expiry break a rule? (locks, leases, queues, sync, multi-step writes, multi-agent handoffs, notification and checkout flows) | **TLA+ with TLC** | Explores every interleaving of the steps you model, within the bounds you set. `scripts/check.py` runs it |
+| Can two things happening at once, retries, timeouts or expiry break a rule? (locks, leases, queues, sync, multi-step writes, multi-agent handoffs, notification and checkout flows) | **TLA+ with TLC** | Explores every interleaving of the steps you model, within the bounds you set |
 | Can this Rust code panic, overflow or hit undefined behavior on any input? | **Kani** (`cargo kani`) | Checks the real code with no second language. Write `#[kani::proof]` harnesses beside the code |
 | The same for C | **CBMC** | The same idea for C |
 | The model would cost more than the risk | **Property-based tests** (Hypothesis, fast-check) | Random inputs against a stated law. Weaker than a model check, but cheap |
 
-Say which one you chose and why in one line of the handoff. Only `check.py` (TLA+) is
-scripted here. For Kani or CBMC, keep the same loop: show it red on the shipped code, then
+Say which one you chose and why in one line of the handoff. For Kani or CBMC, keep the same loop: show it red on the shipped code, then
 green on the fix, and state the bound (Kani's `#[kani::unwind]`).
 
 ## Writing the model
@@ -49,7 +48,7 @@ green on the fix, and state the bound (Kani's `#[kani::unwind]`).
   Fixed_<law>.cfg   the same law against the fix ("expect: holds")
 ```
 
-Each `.cfg` opens with its header, which `scripts/check.py` reads:
+Each `.cfg` opens with a header that says what you expect:
 
 ```
 \* expect: broken
@@ -57,8 +56,8 @@ Each `.cfg` opens with its header, which `scripts/check.py` reads:
 \* why: two sessions claim in the same second (cmd_claim writes two files)
 ```
 
-Run all of it with `python scripts/check.py <model-folder>`. The run copies the folder to a
-temporary place, so nothing is written beside your code.
+Run TLC once for each `.cfg`, on a temporary copy of the folder, so nothing is written
+beside your code. Compare each result with its `expect` line.
 
 ## Reading a counterexample
 

@@ -3,8 +3,8 @@ name: statewise
 description: Statewise - draw a plain-language statechart of a flow or system (every state and path, bugs marked red, fixes green), then prove its laws with a model checker (TLA+ by default, Kani for Rust) so a race, retry or ordering bug shows up as the exact steps that break it. Use when the user says Statewise, statechart, state machine, draw the states or flow, TLA+, formal verification, model check, prove it, invariant or laws; when code has concurrency, locks, leases, expiry, retries, idempotency, queues, sync between machines or agents, a multi-step write, or a user flow with many branches (notifications, checkout, sign-in, handoffs); when a bug happens only sometimes or under timing; and before trusting a fix to any of those. Hands each law's result to an evidence-grading step. Not for checking a feature works the way a user meets it (a verification tool), writing tests that can fail (a test-discipline tool), or architecture diagrams (a diagramming tool).
 metadata:
   version: "1.0.0.2"
-  optional_dependency: "Java 11+ and tla2tools.jar (TLA+ tools v1.7.4, pinned in scripts/check.py) for the model checks; the statechart, the laws and the handoff need neither"
-  enforcement: "load-bearing (this file) + runtime-enforced (scripts/check.py refuses to trust a law it never saw break)"
+  optional_dependency: "Java 11+ and the TLA+ tools (TLC) for the model checks; the statechart, the laws and the handoff need neither"
+  enforcement: "load-bearing (this file): a law is not trusted until it was seen to break"
 ---
 
 # Statewise — see the states, prove the laws
@@ -19,8 +19,8 @@ in red, and the fix sits beside it in green.
 ## Any agent, any workflow
 
 This folder is a skill in the Agent Skills format. Any agent that reads SKILL.md can use
-it. The statechart is Mermaid text, and `scripts/check.py` needs Python 3.10+, Java and
-the TLA+ tools jar, nothing else. It runs alone. Every neighbor below is optional.
+it. The statechart is Mermaid text, and the model check needs Java and the TLA+
+tools, nothing else. It runs alone. Every neighbor below is optional.
 
 ## In the chain
 
@@ -55,17 +55,14 @@ Copy this checklist into your progress and tick it off:
 4. **Model only the risky part** with `reference/modeling.md`. One action per step that
    touches shared state, so a read-then-write is two actions.
 5. **Check the shipped code first.** One `.cfg` per law, headed `\* expect: broken` or
-   `\* expect: holds`, then run:
-   ```bash
-   python scripts/check.py <model-folder>
-   ```
-   It ends in a `RESULT:` line. Exit 0 means every check showed what it expected. 1 is a
-   finding. 2 means it could not run.
+   `\* expect: holds`. Run the TLC model checker once for each `.cfg`, on a copy of the
+   model folder so nothing is written beside your code. A check that could not run is
+   not a pass.
 6. **Read each counterexample** into plain steps and paint it red on the chart.
 7. **Drive it.** A short script forces the same order against the real code and reads back
    what the code reports. Reproduced, it is a real bug. Not reproduced, suspect the model.
-8. **Model the fix** behind a constant, and check it until every law holds. `check.py`
-   marks a law **NOT TRUSTED** if no check in the folder ever broke it. Seeing a law go red
+8. **Model the fix** behind a constant, and check it until every law holds. Treat a law as
+   **NOT TRUSTED** if no check in the folder ever broke it. Seeing a law go red
    on the broken variant is what makes its pass mean anything.
 9. **Drive the fix** with the same script. It should now read back the good outcome.
 10. **Hand off,** then keep the folder (spec, cfgs, chart, driver) beside the code it
@@ -85,17 +82,17 @@ Always state the bound: the actors, the ticks, the caps, and what the model leav
 
 ## Setup
 
-Java 11 or later, and the pinned jar placed once outside any project:
-`~/.agents/tools/tla2tools.jar`, or point `TLA2TOOLS_JAR` or `--jar` at it. With no jar,
-`check.py` prints the exact download and its sha256 and stops. It never fetches anything.
+Java 11 or later, and the TLA+ tools from
+[their official page](https://github.com/tlaplus/tlaplus), set up once outside any
+project by following its own instructions. Ask the person before adding software to
+their computer.
 
 ## Files
 
 - `reference/statechart.md`: the Mermaid template, the red and green marking, keeping the chart true
 - `reference/modeling.md`: choosing the tool, writing the model, the folder layout, reading a
   counterexample, and the pitfalls that each cost a run
-- `scripts/check.py`: runs every `.cfg` in a model folder, law by law, with a `RESULT:` line
-- `examples/lost-update/`: the smallest complete folder, with one law that breaks on the
+- `reference/example.md`: the smallest complete model, with one law that breaks on the
   shipped code and holds on the fix
 
 ---
