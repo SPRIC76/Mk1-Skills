@@ -38,6 +38,8 @@ Every skill has its own download. A pack is a set that also comes as one downloa
 
 ### Prove the work
 
+All six also come as one plugin.
+
 | Skill | What it does |
 |-------|--------------|
 | [Statewise](skills/statewise/SKILL.md) | Draws a flow, then proves it can't break. |
