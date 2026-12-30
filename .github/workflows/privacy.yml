@@ -1,0 +1,18 @@
+# Fails when PRIVACY.md and the privacy page on mk1made.us stop saying the same thing. Reads both; writes nothing.
+name: privacy
+on:
+  push:
+    branches: [main]
+    paths: [PRIVACY.md, .github/privacy_check.py, .github/workflows/privacy.yml]
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/privacy_check.py
