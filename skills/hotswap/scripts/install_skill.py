@@ -1,4 +1,4 @@
-# Hotswap 1.0.0.0 | Python 3.9+, git
+# Hotswap 1.0.0.1 | Python 3.9+, git
 """Install, update, swap or retire a skill from a skills repository.
 
 Steps, in order:
@@ -147,14 +147,14 @@ def main() -> int:
     # 2. retire the old skill on a swap
     if a.retire:
         old = home / a.retire
-        if not old.exists() and not any((d / a.retire).exists() or is_junction(d / a.retire) for d in agent_dirs):
+        if not old.exists() and not any((d / a.retire).exists() or is_link(d / a.retire) for d in agent_dirs):
             say(dry, f"{a.retire} not in the home or any agent folder; already retired")
         for d in agent_dirs:
             j = d / a.retire
-            if is_junction(j):
-                say(dry, f"unlink junction {j} (target kept)")
+            if is_link(j):
+                say(dry, f"unlink {j} (target kept)")
                 if not dry:
-                    os.rmdir(j)
+                    os.rmdir(j) if is_junction(j) else os.unlink(j)
             elif j.exists():
                 return finish(1, f"{j} is a real folder, not a junction; left alone")
         if old.exists():

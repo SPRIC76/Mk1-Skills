@@ -7,8 +7,8 @@ description: >-
   audit, a full audit, a harness audit of everything, or a health check of the
   whole agent system. Not for one aspect alone; use that aspect's own skill.
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-12-14"
+  version: "1.0.0.1"
+  updated: "2026-12-29"
   works-with: any agent that reads SKILL.md; scripts need python 3.9+ and nothing else
   optional_dependency: each stage's own skill, installed beside this folder (promptaudit, leanload, costcatch, skillshaper, failfirst, verifox, leakproof, builtin, routecraft). A stage whose skill is absent is reported NOT RUN and the rest still run.
 ---

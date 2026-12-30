@@ -7,8 +7,8 @@ description: >-
   install, update, swap, rename, or retire a skill. Not for packaging
   a skill or finding an outside one.
 metadata:
-  version: "1.0.0.0"
-  updated: "2026-12-14"
+  version: "1.0.0.1"
+  updated: "2026-12-29"
   works-with: any agent that reads SKILL.md; the script needs Python 3.9+ and git
 ---
 
