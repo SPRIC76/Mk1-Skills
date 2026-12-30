@@ -44,7 +44,7 @@ still shows the new value after reload — tests persistence, not effect.
   check after a restart, because "takes effect until restart" is a defect.
 - **Name the permutation matrix you drove and the one you skipped.** Settings
   combine combinatorially; you cannot drive all of them and must not imply you did.
-- **An environment variable or config file is a setting.** Drive it at the level it
+- **A value set in a config file or on the machine is a setting.** Drive it at the level it
   is read, and confirm precedence when more than one source can set it.
 
 ## CLI
@@ -59,7 +59,7 @@ still shows the new value after reload — tests persistence, not effect.
 
 ## API
 
-- **Call the endpoint over the network the client uses**, with the client's auth, and
+- **Call the endpoint over the network, the way a real client does**, and
   assert status, shape and the persisted effect.
 - **Drive rejection**: missing auth, malformed body, wrong content type. An endpoint
   verified only on valid input has an unverified security surface.
@@ -91,7 +91,7 @@ still shows the new value after reload — tests persistence, not effect.
 ## When you cannot drive it
 
 Say so, in the report. Then take the best grade honestly
-available and name why: no credentials, no test data, a third-party sandbox, a
+available and name why: no access, no test data, a third-party sandbox, a
 device you do not have. **A named gap is workable; a quiet ASSERTED dressed as
 verified is not.** Escalate the ones only the operator can unblock — and check
 whether they have already unblocked it before asking again.
