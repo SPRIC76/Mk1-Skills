@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mk1-prove-the-work",
+  "version": "1.0.3",
+  "description": "Proof before \"done.\" Six skills for running the work, testing what matters, and checking what the public will see.",
+  "author": {
+    "name": "MK1 Enterprise",
+    "url": "https://mk1made.us"
+  },
+  "homepage": "https://mk1made.us",
+  "repository": "https://github.com/SPRIC76/Mk1-Skills",
+  "license": "LicenseRef-MK1-Freeware",
+  "keywords": [
+    "verification",
+    "testing",
+    "proof",
+    "code-review",
+    "privacy"
+  ]
+}
