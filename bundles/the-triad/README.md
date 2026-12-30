@@ -2,7 +2,7 @@
 
 Clears up duplicate copies without losing a word. Nothing changes until you say yes.
 
-**[Get it at mk1made.us](https://mk1made.us)**. Freeware. Works in any agent that reads `SKILL.md`.
+**[Get it at mk1made.us](https://mk1made.us)** or from the [latest release](https://github.com/SPRIC76/Mk1-Skills/releases/latest). Freeware. Works in any agent that reads `SKILL.md`. [Privacy](https://github.com/SPRIC76/Mk1-Skills/blob/main/PRIVACY.md)
 
 An agent skill pack. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. These three keep projects **understood**, **in sync**, and **lean**. Each works installed alone. Installed together, they can share state through a project's `docs/PULSE.json`; that is optional.
 

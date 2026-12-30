@@ -2,7 +2,7 @@
 
 Agent skills by MK1. A skill is a set of written instructions an AI assistant, such as Claude Code, Codex or Cursor, loads to do one job well. Each one works alone, in any assistant that reads `SKILL.md`.
 
-**[Get them at mk1made.us](https://mk1made.us)**, the home of every release. Freeware.
+**[Get them at mk1made.us](https://mk1made.us)**, the home of every release, or from the [latest release](https://github.com/SPRIC76/Mk1-Skills/releases/latest). Freeware. [Privacy](PRIVACY.md)
 
 This repository holds the released copies only, so skill directories and agents can find them.
 
@@ -71,7 +71,7 @@ Verifox, Failfirst and Browsetest each work alone, and they work well together: 
 
 Each folder under `skills/` is a self-contained skill in the Agent Skills format: a `SKILL.md`, the files it runs, and its license.
 
-1. Download a skill from [mk1made.us](https://mk1made.us), or copy its folder from `skills/`.
+1. Download a skill from [mk1made.us](https://mk1made.us) or the [latest release](https://github.com/SPRIC76/Mk1-Skills/releases/latest), or copy its folder from `skills/`.
 2. Put the folder in a skills folder your agent reads. The shared one comes first: `~/.agents/skills/` for every project, or a project's own `.agents/skills/` for that project alone.
 
 Some hosts read their own folder as well, or take an uploaded package. These are examples only, not a list of what is supported; any agent that reads `SKILL.md` folders can use the skills, from the folder its documentation names:
